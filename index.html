@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Institutionalizing Anticipatory Action: A Toolkit for National DRM Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16233B; --ink-soft:#33415C; --paper:#F4F6F3; --paper-2:#EAEDE7; --card:#FFFFFF;
+  --amber:#E39A2E; --amber-deep:#C67F1C; --crimson:#B23A2E; --slate:#40606C; --slate-soft:#6E8791;
+  --teal:#2C6E71; --line:#D7DBD2; --line-strong:#BFC5B9; --focus:#1E5AE0;
+  --shadow:0 1px 0 rgba(22,35,59,.04), 0 12px 28px -18px rgba(22,35,59,.35);
+  --sbw:236px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,h4{font-family:"Archivo",sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+p{margin:0 0 1em}
+a{color:var(--ink)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 32px}
+.eyebrow{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);margin:0 0 14px;font-weight:700}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:2px}
+.src{font-family:"Space Mono",monospace;font-size:10.5px;color:var(--teal);text-decoration:none;font-weight:700;white-space:nowrap}
+.src:hover{text-decoration:underline}
+
+.sidenav{position:fixed;top:0;left:0;width:var(--sbw);height:100vh;overflow-y:auto;background:var(--ink);color:#C4CBD6;padding:26px 20px;z-index:70;display:flex;flex-direction:column;gap:3px}
+.sn-brand{font-family:"Archivo";font-weight:800;font-size:14.5px;color:#fff;line-height:1.25;display:flex;gap:10px;align-items:flex-start;margin-bottom:22px}
+.sn-brand .tick{width:12px;height:12px;background:var(--amber);border-radius:2px;transform:rotate(45deg);flex:none;margin-top:4px}
+.sn-link{display:block;text-decoration:none;color:#AEB8C7;font-size:13.5px;font-weight:500;padding:7px 10px;border-radius:7px;border-left:2px solid transparent}
+.sn-link:hover{color:#fff;background:#1F2E49}
+.sn-link.active{color:#fff;background:#1F2E49;border-left-color:var(--amber)}
+.sn-sub{display:flex;flex-direction:column;margin:2px 0 6px 10px;padding-left:10px;border-left:1px solid #2C3A55}
+.sn-sub a{text-decoration:none;color:#8FA0B4;font-size:12px;font-family:"Space Mono",monospace;padding:4px 8px;border-radius:6px}
+.sn-sub a:hover{color:var(--amber)}
+.sn-sub a.active{color:var(--amber);font-weight:700}
+.sn-foot{margin-top:auto;padding-top:20px;font-size:11px;color:#6F7E93;line-height:1.5}
+.page{margin-left:var(--sbw)}
+
+.topbar{display:none}
+@media(max-width:1024px){
+  .sidenav{display:none}.page{margin-left:0}
+  .topbar{display:block;position:sticky;top:0;z-index:60;background:rgba(244,246,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .topbar-inner{display:flex;align-items:center;gap:18px;height:56px;overflow-x:auto;white-space:nowrap;padding:0 20px}
+  .topbar .tb-brand{font-family:"Archivo";font-weight:800;font-size:14px;flex:none;display:flex;gap:8px;align-items:center}
+  .topbar .tb-brand .tick{width:12px;height:12px;background:var(--amber);border-radius:2px;transform:rotate(45deg)}
+  .topbar a{color:var(--ink-soft);text-decoration:none;font-size:13px;font-weight:500;flex:none}
+}
+section[id],header[id]{scroll-margin-top:72px}
+
+.hero{padding:60px 0 40px;border-bottom:1px solid var(--line)}
+.hero .eyebrow{color:var(--crimson)}
+.hero h1{font-size:clamp(36px,5vw,62px);font-weight:900;max-width:17ch}
+.hero .lede{font-size:clamp(17px,2vw,20px);color:var(--ink-soft);max-width:66ch;margin-top:20px}
+.hero .provenance{font-size:13.5px;color:var(--slate);margin-top:16px;max-width:70ch;line-height:1.6}
+.hero .provenance a{color:var(--teal);font-weight:600}
+
+.brief{margin-top:22px;border:1px solid var(--line-strong);border-radius:10px;background:var(--card);max-width:72ch;box-shadow:var(--shadow)}
+.brief summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:14.5px;list-style:none;display:flex;align-items:center;gap:10px}
+.brief summary::-webkit-details-marker{display:none}
+.brief summary::before{content:"\25B8";color:var(--amber-deep);font-size:11px}
+.brief[open] summary::before{content:"\25BE"}
+.brief .brief-body{padding:2px 18px 18px;font-size:13.5px;color:var(--ink-soft);line-height:1.6}
+.brief .brief-body p{margin:0 0 10px;max-width:78ch}
+.brief .bl{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);font-weight:700;margin:14px 0 4px}
+
+.window{margin:34px 0 0;border:1px solid var(--line-strong);background:var(--card);border-radius:14px;padding:26px 26px 22px;box-shadow:var(--shadow)}
+.window-eye{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);font-weight:700;margin:0 0 6px}
+.window-track{position:relative;height:74px;margin:22px 0 10px}
+.window-line{position:absolute;top:37px;left:0;right:0;height:2px;background:var(--line-strong)}
+.window-fill{position:absolute;top:29px;height:18px;left:14%;right:16%;background:repeating-linear-gradient(135deg,var(--amber) 0 10px,#eeb45e 10px 20px);border-radius:3px;box-shadow:0 6px 16px -8px var(--amber-deep)}
+.node{position:absolute;top:22px;width:2px;height:32px;background:var(--ink)}
+.node.forecast{left:14%}
+.node.impact{left:84%;background:var(--crimson);width:3px}
+.node-label{position:absolute;top:56px;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.06em;color:var(--ink-soft);transform:translateX(-50%)}
+.node-label.impact{color:var(--crimson);font-weight:700}
+.window-tag{position:absolute;top:-4px;left:50%;transform:translateX(-50%);font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-deep);font-weight:700;white-space:nowrap}
+.window-cap{font-size:14.5px;color:var(--ink-soft);margin:16px 0 0;max-width:82ch;line-height:1.62}
+
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.section-head{max-width:72ch;margin-bottom:26px}
+.section-head h2{font-size:clamp(26px,3.2vw,38px);font-weight:800}
+.section-head p{margin-top:14px;color:var(--ink-soft);font-size:17px}
+.anchor-note{background:var(--paper-2);border-left:3px solid var(--teal);border-radius:0 8px 8px 0;padding:12px 16px;font-size:13px;color:var(--ink-soft);margin:18px 0 0;line-height:1.55;max-width:80ch}
+.anchor-note b{color:var(--ink);font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+.anchor-note a{color:var(--teal);font-weight:600}
+
+.cycle{border:1.5px dashed var(--line-strong);border-radius:14px;padding:18px;background:var(--paper-2);margin:6px 0 8px}
+.cycle .frame-label{font-family:"Space Mono",monospace;font-size:11.5px;font-weight:700;color:var(--ink);letter-spacing:.03em}
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:nowrap;margin-top:12px}
+.flow .fnode{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0;box-shadow:var(--shadow)}
+.flow .fnode .fc{font-family:"Space Mono",monospace;font-size:10.5px;font-weight:700;color:var(--amber-deep);letter-spacing:.06em;text-transform:uppercase}
+.flow .fnode h4{font-size:14px;margin:7px 0 5px;font-weight:700}
+.flow .fnode p{font-size:12px;color:var(--slate);margin:0;line-height:1.4}
+.flow .farrow{flex:none;align-self:center;padding:0 8px;color:var(--slate-soft);font-size:17px;font-family:"Space Mono",monospace}
+@media(max-width:820px){.flow{flex-direction:column}.flow .farrow{transform:rotate(90deg);padding:8px 0}}
+.flow-return{margin-top:14px;font-size:12.5px;color:var(--slate);font-family:"Space Mono",monospace;display:flex;align-items:center;gap:9px}
+.cycle-note{font-size:13.5px;color:var(--slate);max-width:82ch;line-height:1.6;margin:16px 0 0}
+.flow-return::before{content:"\21BB";color:var(--amber-deep);font-size:17px;font-weight:700}
+
+.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:22px 0 6px;box-shadow:var(--shadow)}
+.toolbar .tb-note{font-size:13.5px;color:var(--ink-soft);margin:0;flex:1;min-width:240px;line-height:1.5}
+.toolbar .tb-note b{color:var(--ink)}
+.mini-btn{font-family:"Inter";font-weight:600;font-size:13.5px;border-radius:8px;padding:10px 18px;cursor:pointer;border:1px solid transparent}
+.mini-amber{background:var(--amber);color:#2A1B04}
+.mini-amber:hover{background:#f0ab44}
+
+.filterbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 6px}
+.filterbar .flabel{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+.chip{border:1px solid var(--line-strong);background:var(--card);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;font-family:"Inter";color:var(--ink-soft);transition:all .12s}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip:hover{border-color:var(--ink)}
+.filter-note{font-family:"Space Mono",monospace;font-size:11px;color:var(--slate);letter-spacing:.02em;margin:2px 0 0;line-height:1.6}
+
+/* user-group journeys */
+.journeys{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+@media(max-width:820px){.journeys{grid-template-columns:1fr}}
+.journey{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--shadow);border-top:3px solid var(--amber)}
+.journey h3{font-size:18px;font-weight:800;margin-bottom:2px}
+.journey .jrole{font-family:"Space Mono",monospace;font-size:11px;color:var(--amber-deep);font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+.journey .jlabel{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);font-weight:700;margin:12px 0 4px}
+.journey p{font-size:13px;color:var(--ink-soft);margin:0 0 6px;line-height:1.5}
+.journey ol{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--ink);line-height:1.5}
+.journey ol li{margin-bottom:4px}
+.journey .jtools{margin-top:10px;font-size:12.5px}
+.journey .jtools a{color:var(--teal);font-weight:600;text-decoration:none}
+.journey .jtools a:hover{text-decoration:underline}
+
+.assess{background:var(--ink);color:#E9ECEF;border-radius:16px;padding:34px 30px}
+.assess .eyebrow{color:var(--amber)}
+.assess h2{color:#fff;font-size:clamp(24px,3vw,34px);font-weight:800;max-width:24ch}
+.assess-lede{color:#C4CBD6;max-width:68ch;margin-top:12px}
+.assess-anchor{color:#8FA0B4;font-size:12.5px;max-width:68ch;margin-top:10px;line-height:1.55}
+.assess-anchor a{color:var(--amber)}
+.assess-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}
+@media(max-width:820px){.assess-grid{grid-template-columns:1fr}}
+fieldset.q{border:1px solid #33415C;border-radius:10px;padding:16px 16px 6px;margin:0 0 14px;background:#1B2A45}
+fieldset.q legend{font-size:14px;font-weight:600;color:#fff;padding:0 6px}
+.scale{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.scale label{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#C4CBD6;cursor:pointer;padding:4px 6px;border-radius:6px}
+.scale label:hover{background:#22314e}
+.scale input{margin-top:3px;accent-color:var(--amber)}
+.assess-actions{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap}
+.btn{font-family:"Inter";font-weight:600;font-size:14px;border-radius:9px;padding:11px 20px;cursor:pointer;border:1px solid transparent}
+.btn-amber{background:var(--amber);color:#2A1B04}
+.btn-amber:hover{background:#f0ab44}
+.btn-ghost{background:transparent;color:#C4CBD6;border-color:#3b4a66}
+.btn-ghost:hover{color:#fff;border-color:#6E8791}
+.result{background:#12203A;border:1px solid #33415C;border-radius:12px;padding:22px;min-height:100%}
+.result h3{color:#fff;font-size:18px;margin-bottom:4px}
+.result .hint{color:#8FA0B4;font-size:13px;margin-bottom:18px}
+.rbar{margin:0 0 14px}
+.rbar .rbar-top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:5px}
+.rbar .rbar-top b{color:#fff;font-weight:600}
+.rbar .lvl{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.06em;color:var(--amber)}
+.track{height:9px;background:#26344f;border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),#f2b658);border-radius:6px;width:0;transition:width .5s ease}
+.reco{margin-top:16px;border-top:1px solid #2c3a55;padding-top:14px;font-size:13.5px;color:#C4CBD6;line-height:1.7}
+.reco a{color:var(--amber);font-weight:600}
+
+.module{padding-top:14px}
+.module-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:16px;margin-top:44px}
+.module-head .mcode{font-family:"Space Mono",monospace;font-weight:700;color:var(--amber-deep);font-size:14px}
+.module-head h3{font-size:clamp(22px,2.8vw,30px);font-weight:800}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.tag{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line-strong);border-radius:999px;padding:3px 9px;color:var(--slate);background:var(--card)}
+.tag[data-on="1"]{background:var(--amber);color:#2A1B04;border-color:var(--amber)}
+.mpurpose{color:var(--ink-soft);max-width:76ch;margin:14px 0 10px;font-size:16.5px}
+.ew4-tag{font-family:"Space Mono",monospace;font-size:11px;color:var(--teal);margin:0 0 22px;font-weight:700}
+.ew4-tag a{color:var(--teal)}
+
+.matury{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:24px}
+.matury h4{font-size:13px;font-family:"Space Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);margin-bottom:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.matury h4 .anch{color:var(--teal);text-transform:none;letter-spacing:0;font-weight:400;font-size:11px}
+.matury .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mat{border-left:3px solid var(--line-strong);padding:2px 0 2px 12px}
+.mat b{font-size:12.5px;display:block;font-family:"Space Mono",monospace;color:var(--ink)}
+.mat span{font-size:12.5px;color:var(--slate);line-height:1.4}
+.mat.adv{border-color:var(--amber)}
+@media(max-width:760px){.matury .steps{grid-template-columns:1fr 1fr}}
+
+/* case studies */
+.cases{margin:24px 0 4px}
+.cases-h{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);font-weight:700;margin-bottom:12px}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.case-grid{grid-template-columns:1fr}}
+.case{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 18px;box-shadow:var(--shadow);border-left:3px solid var(--teal)}
+.case .ctop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.case .cflag{font-family:"Space Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--teal);color:#fff;padding:3px 8px;border-radius:5px}
+.case .chaz{font-size:12px;color:var(--slate);font-weight:600}
+.case h4{font-size:15px;font-weight:700;margin-bottom:6px;line-height:1.25}
+.case p{font-size:13px;color:var(--ink-soft);margin:0 0 8px;line-height:1.5}
+.case .cline{font-size:12.5px;color:var(--ink);margin:0 0 6px}
+.case .cline b{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:1px}
+.case .clesson{font-size:12.5px;color:#7A2C22;background:#F6E7E4;border-radius:7px;padding:8px 11px;margin:8px 0 8px;line-height:1.45}
+.case .csrc{margin-top:6px}
+
+.tools{display:grid;grid-template-columns:1fr;gap:18px;margin-top:8px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.tool.dim{opacity:.36;filter:saturate(.5)}
+.tool-h{padding:15px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tool-kind{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:5px;font-weight:700;flex:none}
+.k-template{background:#FBEBCF;color:var(--amber-deep)}
+.k-checklist{background:#DDE7E9;color:var(--slate)}
+.k-primer{background:#E6E1EF;color:#5B4B86}
+.k-brief{background:#D8E8DF;color:var(--teal)}
+.tool-h h4{font-size:16px;font-weight:700;line-height:1.2}
+.tool-acts{margin-left:auto;display:flex;gap:6px}
+.tbtn{background:var(--paper-2);color:var(--slate);border:1px solid var(--line);border-radius:6px;font-family:"Space Mono",monospace;font-size:10px;padding:5px 9px;cursor:pointer;letter-spacing:.03em}
+.tbtn:hover{background:var(--amber);color:#2A1B04;border-color:var(--amber)}
+.tool-b{padding:18px 20px 20px}
+.tool-lead{margin:0 0 16px;font-size:14px;color:var(--ink-soft);line-height:1.55;max-width:82ch}
+.tool-b .who{font-size:12px;color:var(--slate);margin-top:16px;font-family:"Space Mono",monospace}
+.tool-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line-strong)}
+.btn-wex{font-family:"Inter";font-weight:600;font-size:13px;padding:9px 16px;border-radius:8px;cursor:pointer;border:1px solid transparent;background:var(--ink);color:#fff}
+.btn-wex:hover{background:#23324e}
+
+.inp{font-family:"Inter";font-size:12.5px;color:var(--ink);background:transparent;border:none;border-bottom:1px solid var(--line-strong);padding:3px 2px;width:100%;min-width:40px;border-radius:0}
+.inp:focus{outline:none;border-bottom-color:var(--amber);background:#FFFCF5}
+.inp::placeholder{color:var(--slate-soft)}
+.inp.ex{color:var(--teal);font-style:italic}
+.sel{font-family:"Inter";font-size:12px;color:var(--ink);border:1px solid var(--line-strong);border-radius:5px;padding:4px 6px;background:#fff;width:100%}
+.sel:focus{outline:none;border-color:var(--amber)}
+
+.cbox{width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:#fff;cursor:pointer;display:inline-block;position:relative;flex:none;vertical-align:middle}
+.cbox.on{background:var(--amber);border-color:var(--amber)}
+.cbox.on::after{content:"\2713";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#2A1B04}
+
+.t-check{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.t-check li{display:flex;gap:12px;align-items:flex-start;padding:12px 15px;border-bottom:1px solid var(--line);background:var(--card)}
+.t-check li:last-child{border-bottom:none}
+.t-check .ci{font-size:13.5px;color:var(--ink);line-height:1.45}
+.t-check li.on .ci{color:var(--slate);text-decoration:line-through;text-decoration-color:var(--line-strong)}
+
+.t-scroll{overflow-x:auto;border-radius:10px}
+.t-table{width:100%;border-collapse:collapse;font-size:13px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.t-table thead th{background:var(--paper-2);text-align:left;padding:10px 12px;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--slate);font-weight:700;border-bottom:1px solid var(--line);white-space:nowrap}
+.t-table th.c,.t-table td.c{text-align:center}
+.t-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink)}
+.t-table tbody tr:last-child td{border-bottom:none}
+.t-table td.in{padding:6px 8px;background:#FBFCFA}
+.t-note{font-family:"Space Mono",monospace;font-size:11px;color:var(--slate);margin:10px 0 0;line-height:1.55}
+
+.raci-cell{display:inline-flex;width:26px;height:26px;border-radius:5px;align-items:center;justify-content:center;font-family:"Space Mono",monospace;font-weight:700;font-size:11px;cursor:pointer;user-select:none;transition:transform .08s}
+.raci-cell:hover{transform:scale(1.08)}
+.raci-cell[data-val=""]{border:1px dashed var(--line-strong);color:var(--slate-soft)}
+.raci-cell[data-val=""]::after{content:"+"}
+.raci-cell[data-val="R"]{background:var(--amber);color:#2A1B04}
+.raci-cell[data-val="A"]{background:var(--ink);color:#fff}
+.raci-cell[data-val="C"]{background:#DDE7E9;color:var(--slate)}
+.raci-cell[data-val="I"]{background:transparent;color:var(--slate-soft);border:1px solid var(--line-strong)}
+.raci-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--slate);align-items:center}
+.raci-legend span{display:inline-flex;gap:7px;align-items:center}
+.raci-badge{display:inline-flex;width:22px;height:22px;border-radius:5px;align-items:center;justify-content:center;font-family:"Space Mono",monospace;font-weight:700;font-size:10.5px}
+.rb-R{background:var(--amber);color:#2A1B04}.rb-A{background:var(--ink);color:#fff}.rb-C{background:#DDE7E9;color:var(--slate)}
+
+.pill{font-family:"Space Mono",monospace;font-size:9.5px;font-weight:700;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em;display:inline-block;white-space:nowrap}
+.pill-high{background:var(--amber);color:#2A1B04}
+.pill-med{background:#DDE7E9;color:var(--slate)}
+.pill-set{background:#E6E1EF;color:#5B4B86}
+.pill-dref{background:var(--teal);color:#fff}
+
+.t-form{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.t-form .fsection{background:var(--paper-2);font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);font-weight:700;padding:9px 15px;border-bottom:1px solid var(--line)}
+.t-form .frow{display:flex;flex-wrap:wrap;gap:10px 22px;padding:12px 15px;border-bottom:1px solid var(--line)}
+.t-form .frow:last-child{border-bottom:none}
+.t-form .fld{display:flex;align-items:center;gap:9px;flex:1;min-width:220px}
+.t-form .flabel2{font-size:12.5px;font-weight:600;color:var(--ink);flex:none}
+.t-form .fld .inp{flex:1}
+.t-form .fopt{font-size:12.5px;color:var(--slate);white-space:nowrap}
+.t-form .fopt .cbox{width:14px;height:14px;margin-right:6px}
+
+.t-num{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.t-num .nrow{display:flex;flex-wrap:wrap;gap:9px;padding:11px 15px;border-bottom:1px solid var(--line);align-items:center}
+.t-num .nrow:last-child{border-bottom:none}
+.t-num .nn{font-family:"Space Mono",monospace;font-weight:700;color:var(--amber-deep);font-size:12px;flex:none;width:20px}
+.t-num .nlabel{font-size:12.5px;color:var(--ink);font-weight:600;flex:none}
+.t-num .nrow .inp{flex:1;min-width:80px}
+.t-num .nref{font-size:12px;color:var(--slate-soft);font-style:italic}
+.t-num .nsub{width:100%;margin-top:8px}
+
+.tl{border:1px solid var(--line);border-radius:10px;padding:18px 18px 4px;background:var(--card)}
+.tl .tstep{display:flex;gap:16px;padding-bottom:16px;position:relative}
+.tl .tstep::before{content:"";position:absolute;left:49px;top:20px;bottom:-2px;width:2px;background:var(--line)}
+.tl .tstep:last-child::before{display:none}
+.tl .ttime{font-family:"Space Mono",monospace;font-weight:700;font-size:11.5px;color:var(--amber-deep);width:44px;flex:none;text-align:right;padding-top:2px}
+.tl .tdot{width:11px;height:11px;border-radius:50%;background:var(--amber);flex:none;margin-top:4px;position:relative;z-index:1;box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--amber-deep)}
+.tl .tbody{flex:1;padding-bottom:2px}
+.tl .tbody b{font-size:13px;display:block;color:var(--ink)}
+.tl .tbody span{font-size:12.5px;color:var(--slate)}
+
+.t-spec{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.t-spec .srow{display:flex;gap:14px;padding:11px 15px;border-bottom:1px solid var(--line);font-size:13px;align-items:center}
+.t-spec .srow:last-child{border-bottom:none}
+.t-spec .srow.top{align-items:flex-start}
+.t-spec .sk{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--slate);font-weight:700;width:104px;flex:none;padding-top:2px}
+.t-spec .sv{color:var(--ink);flex:1;line-height:1.5}
+.t-spec .sv ul{margin:0;padding-left:16px}
+.t-spec .sv li{margin-bottom:4px}
+
+.mini-tl{position:relative;height:60px;margin:4px 0 14px}
+.mini-line{position:absolute;top:30px;left:2%;right:2%;height:2px;background:var(--line-strong)}
+.mini-seg{position:absolute;top:26px;height:10px;border-radius:3px;background:repeating-linear-gradient(135deg,var(--amber) 0 8px,#eeb45e 8px 16px)}
+.mini-node{position:absolute;top:20px;width:2px;height:22px}
+.mini-lab{position:absolute;top:40px;font-family:"Space Mono",monospace;font-size:10px;color:var(--ink-soft);transform:translateX(-50%);white-space:nowrap}
+
+.tool-eval{margin-top:18px;border-top:1px dashed var(--line-strong);padding-top:16px}
+.btn-eval{background:transparent;color:var(--slate);border:1px solid var(--line-strong);border-radius:8px;font-family:"Inter";font-weight:600;font-size:13px;padding:9px 16px;cursor:pointer}
+.btn-eval:hover{background:var(--paper-2);color:var(--ink)}
+.eval-out{margin-top:14px;background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:15px 16px}
+.eval-out .eb{height:8px;background:#DDE1D9;border-radius:5px;overflow:hidden;margin-bottom:12px}
+.eval-out .eb i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),#f2b658)}
+.eval-out .est{font-size:13.5px;color:var(--ink);margin:0 0 6px}
+.eval-out .enote{font-size:12.5px;color:var(--slate);margin:0 0 8px;line-height:1.5}
+.eval-out .eguide{font-size:12.5px;color:var(--ink-soft);margin:0 0 8px;line-height:1.55}
+.eval-out .eval-case{font-size:12.5px;color:var(--ink);background:#fff;border-left:3px solid var(--amber);padding:8px 12px;border-radius:0 6px 6px 0;margin:0 0 8px;line-height:1.5}
+.eval-out .eres{font-size:12px;color:var(--slate);margin:8px 0 0}
+.eval-out .eres a{color:var(--amber-deep);font-weight:600}
+.eval-out .done{color:var(--amber-deep);font-size:13px;font-weight:600;margin:0 0 8px}
+
+.pitfall{margin-top:22px;background:#F6E7E4;border:1px solid #E4C6C0;border-radius:10px;padding:12px 16px;font-size:13.5px;color:#7A2C22}
+.pitfall b{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+.rphase{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.rphase .rp{font-family:"Space Mono",monospace;font-size:11px;color:var(--amber-deep);font-weight:700;letter-spacing:.06em}
+.rphase h4{font-size:15px;margin:8px 0 8px;font-weight:700}
+.rphase ul{margin:0;padding-left:16px;font-size:12.5px;color:var(--ink-soft)}
+.rphase li{margin-bottom:5px}
+@media(max-width:860px){.road{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.road{grid-template-columns:1fr}}
+
+.ctx-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+@media(max-width:820px){.ctx-grid{grid-template-columns:1fr}}
+.ctx{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:18px 20px;box-shadow:var(--shadow)}
+.ctx h4{font-size:15.5px;font-weight:700;margin-bottom:8px}
+.ctx p{font-size:13px;color:var(--ink-soft);margin:0 0 8px;line-height:1.55}
+.ctx ul{margin:0;padding-left:16px;font-size:13px;color:var(--ink);line-height:1.5}
+.ctx li{margin-bottom:5px}
+
+.method-table{width:100%;border-collapse:collapse;font-size:13px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-top:8px}
+.method-table th{background:var(--paper-2);text-align:left;padding:10px 12px;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--slate);font-weight:700;border-bottom:1px solid var(--line)}
+.method-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.method-table tr:last-child td{border-bottom:none}
+.prov{font-family:"Space Mono",monospace;font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;text-transform:uppercase}
+.prov-compile{background:#DDE7E9;color:var(--slate)}
+.prov-adapt{background:#FBEBCF;color:var(--amber-deep)}
+.prov-new{background:#D8E8DF;color:var(--teal)}
+
+.deliverables{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:20px}
+@media(max-width:860px){.deliverables{grid-template-columns:1fr 1fr}}
+.delv{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;box-shadow:var(--shadow)}
+.delv .dn{font-family:"Space Mono",monospace;font-size:10px;color:var(--amber-deep);font-weight:700}
+.delv h4{font-size:13.5px;margin:6px 0 5px;font-weight:700}
+.delv p{font-size:12px;color:var(--slate);margin:0;line-height:1.4}
+
+.refs{columns:2;column-gap:32px;margin-top:8px}
+@media(max-width:760px){.refs{columns:1}}
+.refs .ref{break-inside:avoid;margin-bottom:12px;font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+.refs .ref b{color:var(--ink);display:block;font-size:12.5px}
+.refs .ref a{color:var(--teal);font-family:"Space Mono",monospace;font-size:10.5px;word-break:break-all}
+
+.annex-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:760px){.annex-grid{grid-template-columns:1fr}}
+.align dt{font-weight:600;margin-top:12px;font-size:14.5px}
+.align dd{margin:2px 0 0;color:var(--ink-soft);font-size:13.5px}
+.gloss dt{font-family:"Space Mono",monospace;font-weight:700;font-size:12.5px;color:var(--ink);margin-top:12px}
+.gloss dd{margin:2px 0 0;color:var(--ink-soft);font-size:13.5px}
+
+footer{background:var(--ink);color:#B9C2D0;padding:52px 0 60px;border:none}
+footer h2{color:#fff;font-size:22px;font-weight:800;margin-bottom:14px}
+footer p{font-size:13.5px;max-width:82ch;color:#AEB8C7}
+footer .meta{font-family:"Space Mono",monospace;font-size:11px;color:#7C8AA0;margin-top:22px;letter-spacing:.03em;line-height:1.7}
+
+/* ---- stepped deck (stage) system ---- */
+.stage{display:none;animation:stageIn .28s ease}
+.stage.active{display:block}
+@keyframes stageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page{padding-bottom:60px}
+
+/* pager: side arrows + bottom progress bar */
+.pg-side{position:fixed;top:50%;transform:translateY(-50%);z-index:85;width:48px;height:48px;border-radius:50%;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:19px;font-family:"Space Mono",monospace;cursor:pointer;box-shadow:0 6px 20px -8px rgba(22,35,59,.5);display:flex;align-items:center;justify-content:center;transition:background .12s,transform .12s,color .12s}
+.pg-side:hover:not(:disabled){background:var(--ink);color:#fff;transform:translateY(-50%) scale(1.06)}
+.pg-side:disabled{opacity:.26;cursor:not-allowed}
+.pg-prev{left:calc(var(--sbw) + 18px)}
+.pg-next{right:18px}
+.pg-bar{position:fixed;bottom:0;left:var(--sbw);right:0;height:40px;background:rgba(244,246,243,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line-strong);z-index:80;display:flex;align-items:center;justify-content:center;gap:10px}
+.pg-prog{position:absolute;top:0;left:0;height:3px;background:var(--amber);transition:width .3s ease}
+.pg-count{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
+.pg-title{font-family:"Archivo",sans-serif;font-weight:700;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
+@media(max-width:1024px){.pg-bar{left:0}.pg-prev{left:10px}.pg-next{right:10px}}
+@media(max-width:560px){.pg-side{width:40px;height:40px;font-size:17px}.pg-title{max-width:60vw}}
+
+/* all tools: navy treatment, matching the diagnostic */
+.tool.live{background:var(--ink);border-color:#2C3A55;color:#D8DEE7}
+.tool.live .tool-h{border-bottom-color:#2C3A55}
+.tool.live .tool-h h4{color:#fff}
+.tool.live .tool-lead{color:#C4CBD6}
+.tool.live .who{color:#7C8AA0}
+.tool.live .t-note{color:#8FA0B4}
+.tool.live .tbtn{background:#22314e;color:#C4CBD6;border-color:#3b4a66}
+.tool.live .tbtn:hover{background:var(--amber);color:#2A1B04;border-color:var(--amber)}
+.tool.live .btn-wex{background:#E9ECEF;color:var(--ink);border-color:#E9ECEF}
+.tool.live .btn-wex:hover{background:#fff;border-color:#fff}
+.tool.live .inp{color:#E9ECEF;border-bottom-color:#3b4a66}
+.tool.live .inp::placeholder{color:#6E8791}
+.tool.live .inp:focus{border-bottom-color:var(--amber);background:rgba(227,154,46,.08)}
+.tool.live .inp.ex{color:#84C6C8}
+.tool.live .sel{background:#1B2A45;color:#E9ECEF;border-color:#3b4a66}
+.tool.live .sel:focus{border-color:var(--amber)}
+.tool.live .cbox{border-color:#4a5a76;background:transparent}
+.tool.live .cbox.on{background:var(--amber);border-color:var(--amber)}
+.tool.live .t-check{border-color:#2C3A55}
+.tool.live .t-check li{background:#1B2A45;border-bottom-color:#2C3A55}
+.tool.live .t-check .ci{color:#D3D9E2}
+.tool.live .t-check li.on .ci{color:#7C8AA0;text-decoration-color:#4a5a76}
+.tool.live .t-table{background:#12203A;border-color:#2C3A55}
+.tool.live .t-table thead th{background:#1B2A45;color:#8FA0B4;border-bottom-color:#2C3A55}
+.tool.live .t-table td{color:#D3D9E2;border-bottom-color:#2C3A55}
+.tool.live .t-table td.in{background:#16233B}
+.tool.live .t-form{background:#12203A;border-color:#2C3A55}
+.tool.live .t-form .fsection{background:#1B2A45;color:#8FA0B4;border-bottom-color:#2C3A55}
+.tool.live .t-form .frow{border-bottom-color:#2C3A55}
+.tool.live .t-form .flabel2{color:#E9ECEF}
+.tool.live .t-form .fopt{color:#9BA8BC}
+.tool.live .t-num{background:#12203A;border-color:#2C3A55}
+.tool.live .t-num .nrow{border-bottom-color:#2C3A55}
+.tool.live .t-num .nn{color:var(--amber)}
+.tool.live .t-num .nlabel{color:#E9ECEF}
+.tool.live .t-num .nref{color:#6E8791}
+.tool.live .tl{background:#12203A;border-color:#2C3A55}
+.tool.live .tl .tstep::before{background:#2C3A55}
+.tool.live .tl .ttime{color:var(--amber)}
+.tool.live .tl .tdot{box-shadow:0 0 0 3px #12203A,0 0 0 4px var(--amber-deep)}
+.tool.live .tl .tbody b{color:#fff}
+.tool.live .tl .tbody span{color:#9BA8BC}
+.tool.live .raci-cell[data-val=""]{border-color:#4a5a76;color:#6E8791}
+.tool.live .raci-cell[data-val="A"]{background:#C4CBD6;color:#12203A}
+.tool.live .raci-cell[data-val="C"]{background:#3E7E82;color:#EAF6F6}
+.tool.live .raci-cell[data-val="I"]{border-color:#4a5a76;color:#8FA0B4}
+.tool.live .raci-legend{color:#9BA8BC}
+.tool.live .raci-legend span[style]{color:#E9ECEF!important}
+.tool.live .raci-badge.rb-A{background:#C4CBD6;color:#12203A}
+.tool.live .raci-badge.rb-C{background:#3E7E82;color:#EAF6F6}
+.tool.live .tool-foot{border-top-color:#3b4a66}
+.tool.live .btn-eval{background:#E9ECEF;color:var(--ink);border:1px solid #E9ECEF}
+.tool.live .btn-eval:hover{background:#fff;border-color:#fff}
+.tool.live .btn-wex + .btn-eval{background:transparent;color:#C4CBD6;border:1px solid #4a5a76}
+.tool.live .btn-wex + .btn-eval:hover{background:#22314e;color:#fff;border-color:#6E8791}
+.tool.live .eval-out{background:#12203A;border-color:#2C3A55}
+.tool.live .eval-out .eb{background:#26344f}
+.tool.live .eval-out .est{color:#E9ECEF}
+.tool.live .eval-out .enote{color:#8FA0B4}
+.tool.live .eval-out .eguide{color:#C4CBD6}
+.tool.live .eval-out .eval-case{background:#1B2A45;color:#D3D9E2}
+.tool.live .eval-out .eres{color:#8FA0B4}
+.tool.live .eval-out .eres a{color:var(--amber)}
+.tool.live .eval-out .done{color:var(--amber)}
+.tool.live .t-spec{background:#12203A;border-color:#2C3A55}
+.tool.live .t-spec .srow{border-bottom-color:#2C3A55}
+.tool.live .t-spec .sk{color:#8FA0B4}
+.tool.live .t-spec .sv{color:#D3D9E2}
+.tool.live .mini-line{background:#3b4a66}
+.tool.live .mini-lab{color:#C4CBD6}
+.tool.live .t-note b,.tool.live .tool-lead b,.tool.live .t-form .frow p b{color:#fff}
+
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+@media print{
+  .sidenav,.topbar,.pg-side,.pg-bar,.tool-acts,.btn-eval,.btn-wex,.mini-btn,.tbtn,.assess-actions,.filterbar,.filter-note,.toolbar,.chip{display:none!important}
+  .page{margin-left:0!important;padding-bottom:0}
+  body{background:#fff}
+  a[href]::after{content:"" !important}
+  .stage{display:block!important;animation:none!important}
+  .tool,.assess,.rphase,.t-table,.t-form,.t-num,.tl,.t-spec,.matury,.case,.journey,.ctx{break-inside:avoid}
+  .inp{border-bottom:1px solid #999!important}
+  section,header{border:none}
+  /* scoped single-tool print */
+  body.print-one .stage:not(.print-stage){display:none!important}
+  body.print-one .print-stage{padding:0;border:none}
+  body.print-one .print-stage .section-head,body.print-one .print-stage .cycle,body.print-one .print-stage .module-head,body.print-one .print-stage .mpurpose,body.print-one .print-stage .ew4-tag,body.print-one .print-stage .matury,body.print-one .print-stage .cases,body.print-one .print-stage .pitfall{display:none!important}
+  body.print-one .tool:not(.print-target){display:none!important}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidenav" aria-label="Toolkit navigation">
+  <div class="sn-brand"><span class="tick"></span> Institutionalizing Anticipatory Action</div>
+  <a class="sn-link" href="#overview">Overview</a>
+  <a class="sn-link" href="#journeys">Where to start</a>
+  <a class="sn-link" href="#assess">Diagnostic</a>
+  <a class="sn-link" href="#pathways">Pathways &amp; tools</a>
+  <div class="sn-sub">
+    <a href="#p1">P1 · Laws &amp; mandates</a>
+    <a href="#p2">P2 · Risk &amp; triggers</a>
+    <a href="#p3">P3 · Financing</a>
+    <a href="#p4">P4 · Operations</a>
+    <a href="#p5">P5 · Coordination</a>
+    <a href="#pL">L · Review &amp; learning</a>
+  </div>
+  <a class="sn-link" href="#contextualize">Contextualize</a>
+  <a class="sn-link" href="#roadmap">Roadmap</a>
+  <a class="sn-link" href="#method">Method &amp; deliverables</a>
+  <a class="sn-link" href="#annex">Reference</a>
+  <a class="sn-link" href="#refs">Sources</a>
+  <div class="sn-foot">Built for the IFRC commission on institutionalizing anticipatory action into national DRM systems. Aligned to Early Warnings for All, Pillar 4.</div>
+</aside>
+
+<div class="page">
+
+  <div class="topbar"><div class="topbar-inner">
+    <span class="tb-brand"><span class="tick"></span> AA Toolkit</span>
+    <a href="#overview">Overview</a><a href="#journeys">Start</a><a href="#assess">Diagnostic</a><a href="#pathways">Pathways</a><a href="#contextualize">Contextualize</a><a href="#roadmap">Roadmap</a><a href="#method">Method</a><a href="#refs">Sources</a>
+  </div></div>
+
+  <header id="overview" class="stage hero">
+    <div class="wrap">
+      <p class="eyebrow">IFRC Prototype &middot; Institutionalizing Anticipatory Action</p>
+      <h1>Make anticipatory action a permanent part of national systems.</h1>
+      <p class="lede">A set of tools for governments and their partners to embed forecast-based early action into the legal, forecasting, financing, operational, and coordination systems that run national disaster risk management (DRM), so the capability repeats each season within the national system itself.</p>
+      <p class="provenance">This is the operational companion to the IFRC's 2025 stocktake, <a href="https://www.ifrc.org/sites/default/files/2025-09/Strengthening_National_Disaster_Risk_Management_Systems_through_integration_of_anticipatory_action.pdf" target="_blank" rel="noopener">Strengthening National Disaster Risk Management Systems through the Integration of Anticipatory Action</a>, which found that government ownership of anticipatory action is emerging but uneven. Where that report maps the landscape, this toolkit supplies the instruments to change it. It is aligned to the Early Warnings for All Pillar 4 Programmatic Framework and anchored to the EW4All Maturity Index.</p>
+
+      <details class="brief">
+        <summary>Scope of this project</summary>
+        <div class="brief-body">
+          <p>The IFRC commissioned this toolkit to help governments embed anticipatory action into national disaster risk management systems. The commission specifies five areas of integration: legal frameworks, forecasting systems, financing mechanisms, operational capacities, and coordination structures. These constitute pathways P1 to P5; a sixth module (L) covers the review, learning, and M&amp;E loop implied by the operating cycle. The maturity model, the operating cycle, and the tools are built on them.</p>
+          <p class="bl">Format</p>
+          <p>A modular set of contextualizable products (guidance notes, templates, case studies, primers, checklists, standard operating procedures) organized by pathway and tailored to four user groups: the national disaster management agency, the meteorological and hydrological service, the ministry of finance, and National Societies and partners. The format is digital and web-based, with downloadable, editable components in place of a narrative guidance document.</p>
+        </div>
+      </details>
+
+      <div class="window" aria-label="The anticipation window">
+        <p class="window-eye">The anticipation window</p>
+        <div class="window-track">
+          <div class="window-line"></div><div class="window-fill"></div>
+          <div class="window-tag">Lead time · act now</div>
+          <div class="node forecast"></div><div class="node impact"></div>
+          <div class="node-label" style="left:14%">Forecast crosses trigger</div>
+          <div class="node-label impact" style="left:84%">Hazard impact</div>
+        </div>
+        <p class="window-cap">Anticipatory action reduces disaster losses when financing, forecasts, and pre-agreed plans are in place before a hazard arrives. The window for that action is the lead time between a forecast crossing its trigger and the moment of impact, and an early action delivers value only where it can be completed inside it. Most national systems can hold this window open for a single, externally funded season; institutionalization holds it open for every season, by fixing the triggers, the financing, and the responsibilities in advance within the national system itself.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- USER-GROUP JOURNEYS -->
+  <section id="journeys" class="stage">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">User groups</p>
+        <h2>Four entry points, one per user group</h2>
+        <p>Each user group holds a distinct part of the system. These entry points route each group into the pathways below by role: the functions it owns, its priorities for the first ninety days, and the tools assigned to it.</p>
+      </div>
+      <div class="journeys">
+        <div class="journey">
+          <h3>National disaster management agency</h3>
+          <p class="jrole">NDMA · the system owner and convener</p>
+          <p>The NDMA holds the mandate, chairs coordination, and declares activations. Institutionalization depends on the agency owning the roadmap as a standing function rather than a time-bound project.</p>
+          <p class="jlabel">First 90 days</p>
+          <ol>
+            <li>Run the diagnostic and convene the coordination group [P5]</li>
+            <li>Agree one hazard, one trigger, one protocol, and simulate it [P2, P4]</li>
+            <li>Draft the legal and policy embedding plan [P1]</li>
+          </ol>
+          <p class="jtools">Tools: <a href="#p1">legal embedding checklist &amp; mandate map</a>, <a href="#p4">EAP skeleton &amp; activation sequence</a>, <a href="#p5">working-group ToR</a>.</p>
+        </div>
+        <div class="journey">
+          <h3>Meteorological &amp; hydrological service</h3>
+          <p class="jrole">NMHS · the trigger owner</p>
+          <p>The NMHS converts Early Warnings for All Pillars 1 to 3 into a decision. System reliability is bounded by the trigger the service maintains and monitors across the season.</p>
+          <p class="jlabel">First 90 days</p>
+          <ol>
+            <li>Confirm impact-based forecasting readiness [P2]</li>
+            <li>Design readiness and activation triggers for the priority hazard [P2]</li>
+            <li>Sign the data-sharing and escalation path to the NDMA [P2]</li>
+          </ol>
+          <p class="jtools">Tools: <a href="#p2">trigger design worksheet</a>, <a href="#p2">impact-based forecasting readiness checklist</a>, <a href="#p2">two-threshold primer</a>.</p>
+        </div>
+        <div class="journey">
+          <h3>Ministry of Finance</h3>
+          <p class="jrole">MoF · the money in the window</p>
+          <p>Financing constrains anticipatory action more often than forecasting does. The ministry determines whether funds can leave the treasury on a forecast, before impact, and reach deliverers within the lead time.</p>
+          <p class="jlabel">First 90 days</p>
+          <ol>
+            <li>Review the pre-arranged financing menu against the lead time [P3]</li>
+            <li>Separate the standing (Build) and activation (Fuel) budgets [P3]</li>
+            <li>Test whether social protection can pay on a forecast [P3]</li>
+          </ol>
+          <p class="jtools">Tools: <a href="#p3">financing options primer</a>, <a href="#p3">Build vs Fuel split</a>, <a href="#p3">social-protection linkage checklist</a>.</p>
+        </div>
+        <div class="journey">
+          <h3>National Society &amp; partners</h3>
+          <p class="jrole">NS &amp; partners · the deliverer and the bridge to the DREF</p>
+          <p>The National Society commonly holds the first operational trigger and protocol, together with the route to Movement financing through the IFRC-DREF Anticipatory Pillar. Its role is to deliver within the window and to transfer the model to government.</p>
+          <p class="jlabel">First 90 days</p>
+          <ol>
+            <li>Develop or adapt an Early Action Protocol [P4]</li>
+            <li>Route it through FbA by the DREF validation [P3, P4]</li>
+            <li>Align local delivery to the national trigger [P5]</li>
+          </ol>
+          <p class="jtools">Tools: <a href="#p4">EAP skeleton &amp; simulation checklist</a>, <a href="#p3">DREF Anticipatory Pillar primer</a>, <a href="#p5">local-national alignment tool</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIAGNOSTIC -->
+  <section id="assess" class="stage">
+    <div class="wrap">
+      <div class="assess">
+        <p class="eyebrow">Diagnostic</p>
+        <h2>Locate the weakest pathway in the national system</h2>
+        <p class="assess-lede">Rate the national system against one statement per pathway. The profile returns a maturity level for each and names where institutionalization is most likely to break first. It is included when you save the whole form as a PDF from the pathways section.</p>
+        <p class="assess-anchor">The four levels (Nascent, Emerging, Established, Advanced) are aligned to the <a href="https://wmo.int/media/magazine-article/early-warnings-all-what-does-success-look" target="_blank" rel="noopener">EW4All Maturity Index</a>, which tracks national progress across the Early Warnings for All pillars through structured national assessments, and to the Pillar 4 institutionalization stages. Calculation runs in the browser; nothing is stored or transmitted.</p>
+        <div class="assess-grid">
+          <form id="assessForm" aria-label="Institutionalization self-assessment">
+            <fieldset class="q" data-path="P1"><legend>P1 · Laws, policies &amp; mandates</legend><div class="scale">
+              <label><input type="radio" name="P1" value="0">Anticipatory action is not named in any national law, policy, or plan.</label>
+              <label><input type="radio" name="P1" value="1">It appears in a strategy or project document but carries no standing mandate.</label>
+              <label><input type="radio" name="P1" value="2">It is written into DRM policy or contingency plans with assigned roles.</label>
+              <label><input type="radio" name="P1" value="3">It is embedded in law, with a standing mandate and a matching budget line.</label>
+            </div></fieldset>
+            <fieldset class="q" data-path="P2"><legend>P2 · Risk information &amp; triggers</legend><div class="scale">
+              <label><input type="radio" name="P2" value="0">No pre-agreed triggers exist; action waits until impact is visible.</label>
+              <label><input type="radio" name="P2" value="1">Triggers exist for one hazard in one project, not maintained centrally.</label>
+              <label><input type="radio" name="P2" value="2">Impact-based triggers are agreed for priority hazards and reviewed after events.</label>
+              <label><input type="radio" name="P2" value="3">Triggers are owned by the meteorological service, monitored operationally, and revised on a cycle.</label>
+            </div></fieldset>
+            <fieldset class="q" data-path="P3"><legend>P3 · Financing &amp; social protection</legend><div class="scale">
+              <label><input type="radio" name="P3" value="0">All disaster money is post-impact; nothing releases on a forecast.</label>
+              <label><input type="radio" name="P3" value="1">Pre-arranged funds exist only through external partners' project budgets.</label>
+              <label><input type="radio" name="P3" value="2">A national fund or budget line disburses on a trigger, at limited scale.</label>
+              <label><input type="radio" name="P3" value="3">Domestic finance, including social protection, reliably pays out within the window.</label>
+            </div></fieldset>
+            <fieldset class="q" data-path="P4"><legend>P4 · Operational capacity</legend><div class="scale">
+              <label><input type="radio" name="P4" value="0">No pre-agreed early actions or protocols; response is improvised each time.</label>
+              <label><input type="radio" name="P4" value="1">Draft protocols exist but have never been activated or tested.</label>
+              <label><input type="radio" name="P4" value="2">Protocols are approved, roles assigned, and tested through simulations.</label>
+              <label><input type="radio" name="P4" value="3">Protocols have been activated, reviewed, and refined across multiple seasons.</label>
+            </div></fieldset>
+            <fieldset class="q" data-path="P5"><legend>P5 · Coordination &amp; governance</legend><div class="scale">
+              <label><input type="radio" name="P5" value="0">No forum coordinates AA; efforts sit in separate agencies and projects.</label>
+              <label><input type="radio" name="P5" value="1">A working group meets occasionally but holds no decision mandate.</label>
+              <label><input type="radio" name="P5" value="2">A government-chaired technical working group meets on a set cadence.</label>
+              <label><input type="radio" name="P5" value="3">The working group decides activations and links national triggers to local early action.</label>
+            </div></fieldset>
+            <div class="assess-actions">
+              <button type="button" class="btn btn-amber" id="scoreBtn">See my profile</button>
+              <button type="button" class="btn btn-ghost" id="resetBtn">Reset</button>
+            </div>
+          </form>
+          <div class="result" id="result" aria-live="polite">
+            <h3>Institutionalization profile</h3>
+            <p class="hint" id="resultHint">Answer the five statements, then select "See my profile."</p>
+            <div id="bars"></div>
+            <div class="reco" id="reco" hidden></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PATHWAYS -->
+  <section id="pathways" class="stage">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Pathways &amp; tools</p>
+        <h2>Five pathways carry anticipatory action into a national system</h2>
+        <p>Each step of an anticipatory action runs in a different national system, and institutionalization is the work of embedding all five, together with the review loop (L), so the capability repeats each season without external funding or convening.</p>
+      </div>
+
+      <div class="cycle" aria-label="The operating cycle of anticipatory action">
+        <div class="frame-label">P1 · Legal and policy mandate frames the cycle · L · Review and learning closes it</div>
+        <div class="flow">
+          <div class="fnode"><div class="fc">P2 · Trigger</div><h4>Forecast crosses threshold</h4><p>The meteorological service confirms the agreed value is reached.</p></div>
+          <div class="farrow">&rarr;</div>
+          <div class="fnode"><div class="fc">P5 · Decide</div><h4>Activation authorized</h4><p>The coordination body, or a delegated authority, declares activation.</p></div>
+          <div class="farrow">&rarr;</div>
+          <div class="fnode"><div class="fc">P3 · Finance</div><h4>Funds released</h4><p>Pre-arranged finance disburses against the declaration.</p></div>
+          <div class="farrow">&rarr;</div>
+          <div class="fnode"><div class="fc">P4 · Deliver</div><h4>Early actions</h4><p>Named actors complete pre-agreed actions within the lead time.</p></div>
+          <div class="farrow">&rarr;</div>
+          <div class="fnode"><div class="fc">L · Review</div><h4>Recalibrate</h4><p>Post-activation review adjusts the trigger, protocol, and budget.</p></div>
+        </div>
+        <div class="flow-return">Review (L) updates the trigger and protocol, and the cycle runs again each season.</div>
+      </div>
+
+      <p class="cycle-note">Every editable tool loads pre-filled with a worked example you can adapt. Type into the worksheets and matrices, clear the model to enter your own, evaluate the checklists for guided next steps, and export any single tool, or the whole completed form, as an editable Word file or a PDF.</p>
+
+      <div class="filterbar" role="group" aria-label="Filter tools by user group">
+        <span class="flabel">Show tools for:</span>
+        <button class="chip" data-grp="NDMA" aria-pressed="false">NDMA</button>
+        <button class="chip" data-grp="NMHS" aria-pressed="false">Met / Hydro service</button>
+        <button class="chip" data-grp="MoF" aria-pressed="false">Ministry of Finance</button>
+        <button class="chip" data-grp="NS" aria-pressed="false">National Society / partners</button>
+        <button class="chip" data-grp="ALL" aria-pressed="true">Show all</button>
+      </div>
+      <p class="filter-note">NDMA, national disaster management agency · NMHS, national meteorological and hydrological service · MoF, ministry of finance · NS, National Society. This filter is a navigation aid; for a role-based route, use the four journeys above.</p>
+      </div>
+  </section>
+
+  <section class="stage" id="p1">
+    <div class="wrap">
+      <div class="module">
+        <div class="module-head"><span class="mcode">P1</span><h3>Laws, policies &amp; mandates</h3>
+          <div class="tags"><span class="tag" data-grp="NDMA">NDMA</span><span class="tag" data-grp="NS">NS &amp; partners</span></div></div>
+        <p class="mpurpose">Anticipatory action holds only as long as its legal basis. This pathway embeds it, with its triggers, duties, and financing, into the laws, policies, and plans that govern disaster risk management, so it carries a standing mandate that survives changes of program and administration.</p>
+        <p class="ew4-tag">Aligns to EW4All Pillar 4, Intermediary Result 4.1: a strengthened enabling environment, through the enabling-environment stocktake, advocacy, and integration of AA into national legal and regulatory frameworks. <a href="https://earlywarningsforall.org/site/early-warnings-all/early-warnings-all-programmatic-framework-country-level-implementation/programmatic-framework-pillar-4" target="_blank" rel="noopener">Framework &rarr;</a></p>
+        <div class="matury"><h4>What "institutionalized" looks like <span class="anch">anchored to the EW4All Maturity Index</span></h4><div class="steps">
+          <div class="mat"><b>Nascent</b><span>Absent from all instruments.</span></div>
+          <div class="mat"><b>Emerging</b><span>Named in a strategy; no duty or budget.</span></div>
+          <div class="mat"><b>Established</b><span>In DRM policy and plans with assigned roles.</span></div>
+          <div class="mat adv"><b>Advanced</b><span>In law, with standing mandate and budget line.</span></div>
+        </div></div>
+
+        <div class="tools">
+
+          <div class="tool live" data-grp="NDMA NS">
+            <div class="tool-h"><span class="tool-kind k-brief">Brief</span><h4>Tool 1: Advocacy &amp; political-economy brief (editable)</h4>
+              <div class="tool-acts"><button class="tbtn" data-act="copy" type="button">Copy</button><button class="tbtn" data-act="word" type="button">Word</button><button class="tbtn" data-act="pdf" type="button">PDF</button></div></div>
+            <div class="tool-b">
+              <p class="tool-lead">This brief structures the case for anticipatory action and identifies the decision-makers who must be persuaded.</p>
+              <div class="tool-artifact"><div class="t-form">
+                <div class="fsection">The case</div>
+                <div class="frow"><div class="fld"><span class="flabel2">Losses AA would have averted (last major event)</span><input class="inp" type="text" data-example="2020 floods: post-impact response reached households after peak; forecast existed 10 days out"></div></div>
+                <div class="frow"><div class="fld"><span class="flabel2">Cost-benefit evidence to cite</span><input class="inp" type="text" data-example="Mongolia dzud: benefit-cost 1.05-1.71; every $1 of early action returned more than response"></div></div>
+                <div class="frow"><div class="fld"><span class="flabel2">Alignment with existing national priorities</span><input class="inp" type="text" data-example="National Adaptation Plan, DRR strategy, social protection expansion, EW4All commitment"></div></div>
+                <div class="fsection">The map: who must move</div>
+                <div class="frow"><div class="fld"><span class="flabel2">Champion (holds it politically)</span><input class="inp" type="text" data-example="NDMA Director-General"></div><div class="fld"><span class="flabel2">Blocker to convert</span><input class="inp" type="text" data-example="Treasury budget division (fears spending before impact)"></div></div>
+                <div class="frow"><div class="fld"><span class="flabel2">Decision needed, from whom</span><input class="inp" type="text" data-example="Cabinet endorsement of AA as DRM policy objective"></div><div class="fld"><span class="flabel2">By when</span><input class="inp" type="text" data-example="Before next budget cycle"></div></div>
+                <div class="frow"><div class="fld"><span class="flabel2">The ask in one sentence</span><input class="inp" type="text" data-example="Authorize a pilot AA budget line and mandate the coordination group, to be reviewed after one season"></div></div>
+              </div></div>
+              <div class="tool-foot"><button class="btn-wex" type="button" data-on="1">Clear form and fill your own</button></div>
+              <div class="who">// Owned by NDMA, with NS advocacy support</div>
+            </div>
+          </div>
+
+          <div class="tool live" data-grp="NDMA NS" data-eval-note="The unchecked rows are the legislative and policy work plan for P1." data-res-url="https://www.ifrc.org/document/checklist-law-and-disaster-preparedness-and-response" data-res-label="IFRC Checklist on Law and Disaster Preparedness and Response">
+            <div class="tool-h"><span class="tool-kind k-checklist">Checklist</span><h4>Tool 2: Legal &amp; policy embedding checklist (editable)</h4>
+              <div class="tool-acts"><button class="tbtn" data-act="copy" type="button">Copy</button><button class="tbtn" data-act="word" type="button">Word</button><button class="tbtn" data-act="pdf" type="button">PDF</button></div></div>
+            <div class="tool-b">
+              <p class="tool-lead">A gap analysis across the seven instruments in which anticipatory action must appear. Record what exists, specify the provision still required and the office responsible for amending it, then evaluate for a sequenced work plan.</p>
+              <div class="tool-artifact"><div class="t-scroll"><table class="t-table">
+                <thead><tr><th style="width:34px"></th><th>Instrument</th><th style="width:26%">Provision required</th><th style="width:22%">Office to amend</th></tr></thead>
+                <tbody>
+                  <tr data-guide="Amend the definitions and emergency-declaration clauses so a forecast crossing a pre-agreed trigger is itself a lawful basis to act. Draft it jointly with the ministry of justice and the disaster-law focal point."><td class="c"><span class="cbox"></span></td><td>Disaster / DRM law recognizes forecast-based action as a lawful basis to act</td><td class="in"><input class="inp" type="text" data-example="Add forecast trigger as a lawful basis alongside declared disaster"></td><td class="in"><input class="inp" type="text" data-example="Ministry of Justice + NDMA legal"></td></tr>
+                  <tr data-guide="Add anticipatory action as a numbered objective in the current DRM strategy, with an indicator and a named budget owner, so it survives the next planning cycle rather than sitting in an annex."><td class="c"><span class="cbox"></span></td><td>National DRM policy or strategy sets AA as a standing objective, not a pilot</td><td class="in"><input class="inp" type="text" data-example="AA named objective + indicator"></td><td class="in"><input class="inp" type="text" data-example="NDMA policy unit"></td></tr>
+                  <tr data-guide="Insert the trigger table and the Early Action Protocol reference into the existing contingency plan for each priority hazard, keeping the plan as the single operational source."><td class="c"><span class="cbox"></span></td><td>Contingency / preparedness plans specify AA triggers, actions, and lead times</td><td class="in"><input class="inp" type="text" data-example="Trigger table + EAP ref per hazard"></td><td class="in"><input class="inp" type="text" data-example="NDMA preparedness"></td></tr>
+                  <tr data-guide="Cite anticipatory action as an adaptation measure in the next National Adaptation Plan or NDC update, to align it with climate finance and the environment ministry's reporting."><td class="c"><span class="cbox"></span></td><td>National Adaptation Plan or Nationally Determined Contribution references AA</td><td class="in"><input class="inp" type="text" data-example="AA cited as adaptation measure"></td><td class="in"><input class="inp" type="text" data-example="Ministry of Environment"></td></tr>
+                  <tr data-guide="Name the activation authority (commonly the NDMA head or a delegated officer) in a legal instrument, with a deputy, so no activation waits on a meeting to decide who may sign."><td class="c"><span class="cbox"></span></td><td>A named entity holds the mandate to declare an anticipatory activation</td><td class="in"><input class="inp" type="text" data-example="NDMA DG named as activation authority + deputy"></td><td class="in"><input class="inp" type="text" data-example="Cabinet / NDMA"></td></tr>
+                  <tr data-guide="This is the binding constraint on the whole pathway. Work with the treasury to amend the public finance regulation so funds can disburse against a declared trigger before impact." data-case="Precedent: the Philippines is among the first countries to allocate domestic funds for anticipatory action, and Bangladesh and the Philippines governments began allocating local funds after Movement and UN engagement."><td class="c"><span class="cbox"></span></td><td>Public finance rules permit release of funds on a forecast, before impact</td><td class="in"><input class="inp" type="text" data-example="Regulation allows disbursement on declared trigger"></td><td class="in"><input class="inp" type="text" data-example="Ministry of Finance / Treasury"></td></tr>
+                  <tr data-guide="Issue the activation standard operating procedure as a signed administrative instrument under the DRM law, so the sequence carries legal standing and audit cover."><td class="c"><span class="cbox"></span></td><td>Standard operating procedures set who acts, and by when, within the lead time</td><td class="in"><input class="inp" type="text" data-example="Activation SOP signed under DRM law"></td><td class="in"><input class="inp" type="text" data-example="NDMA operations"></td></tr>
+                </tbody>
+              </table></div></div>
+              <div class="tool-foot"><button class="btn-wex" type="button" data-on="1">Clear form and fill your own</button><button class="btn-eval" type="button">Evaluate your entry and get next steps</button></div>
+              <div class="eval-out" hidden></div>
+              <div class="who">// Owned by NDMA, with legal drafting support</div>
+            </div>
+          </div>
+
+          <div class="tool live" data-grp="NDMA">
+            <div class="tool-h"><span class="tool-kind k-template">Template</span><h4>Tool 3: Mandate &amp; responsibility map (editable)</h4>
+              <div class="tool-acts"><button class="tbtn" data-act="copy" type="button">Copy</button><button class="tbtn" data-act="word" type="button">Word</button><button class="tbtn" data-act="pdf" type="button">PDF</button></div></div>
+            <div class="tool-b">
+              <p class="tool-lead">Assign one accountable owner to each function in the anticipation cycle. The matrix loads pre-filled as a worked example; click any cell to cycle through R, A, C, I. The two rows that decide whether a system can act at all are "declare activation" and "authorize fund release."</p>
+              <div class="tool-artifact"><div class="t-scroll"><table class="t-table">
+                <thead><tr><th>Function</th><th class="c">NDMA</th><th class="c">NMHS</th><th class="c">MoF</th><th class="c">NS / partners</th><th class="c">Local govt</th></tr></thead>
+                <tbody>
+                  <tr><td>Maintain triggers</td><td class="c"><span class="raci-cell" data-val="A"></span></td><td class="c"><span class="raci-cell" data-val="R"></span></td><td class="c"><span class="raci-cell" data-val=""></span></td><td class="c"><span class="raci-cell" data-val="C"></span></td><td class="c"><span class="raci-cell" data-val=""></span></td></tr>
+                  <tr><td>Monitor forecast</td><td class="c"><span class="raci-cell" data-val="I"></span></td><td class="c"><span class="raci-cell" data-val="R"></span></td><td class="c"><span class="raci-cell" data-val=""></span></td><td class="c"><span class="raci-cell" data-val="C"></span></td><td class="c"><span class="raci-cell" data-val="I"></span></td></tr>
+                  <tr><td>Declare activation</td><td class="c"><span class="raci-cell" data-val="A"></span></td><td class="c"><span class="raci-cell" data-val="C"></span></td><td class="c"><span class="raci-cell" data-val=""></span></td><td class="c"><span class="raci-cell" data-val="I"></span></td><td class="c"><span class="raci-cell" data-val="I"></span></td></tr>
+                  <tr><td>Authorize fund release</td><td class="c"><span class="raci-cell" data-val="A"></span></td><td class="c"><span class="raci-cell" data-val=""></span></td><td class="c"><span class="raci-cell" data-val="R"></span></td><td class="c"><span class="raci-cell" data-val=""></span></td><td class="c"><span class="raci-cell" data-val=""></span></td></tr>
+                  <tr><td>Deliver early actions</td><td class="c"><span class="raci-cell" data-val="C"></span></td><td class="c"><span class="raci-cell" data-val=""></span></td><td class="c"><span class="raci-cell" data-val=""></span></td><td class="c"><span class="raci-cell" data-val="R"></span></td><td class="c"><span class="raci-cell" data-val="R"></span></td></tr>
+                  <tr><td>Review after activation</td><td class="c"><span class="raci-cell" data-val="R"></span></td><td class="c"><span class="raci-cell" data-val="C"></span></td><td class="c"><span class="raci-cell" data-val="C"></span></td><td class="c"><span class="raci-cell" data-val="C"></span></td><td class="c"><span class="raci-cell" data-val="C"></span></td></tr>
+                </tbody>
+              </table></div></div>
+              <div class="raci-legend">
+                <span><span class="raci-badge rb-R">R</span> Responsible</span>
+                <span><span class="raci-badge rb-A">A</span> Accountable</span>
+                <span><span class="raci-badge rb-C">C</span> Consulted</span>
+                <span style="color:var(--ink);font-weight:600">Only one Accountable organization per row.</span>
+              </div>
+              <div class="who">// Owned by NDMA</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cases">
+          <p class="cases-h">Worked cases</p>
+          <div class="case-grid">
+            <div class="case">
+              <div class="ctop"><span class="cflag">Philippines</span><span class="chaz">Typhoon &amp; flood</span></div>
+              <h4>From protocol to domestic budget line</h4>
+              <p>After a 2017 forecast-based financing plan, a Typhoon Early Action Protocol was approved in November 2019, covering high-risk municipalities across the 26 most-affected provinces. The Philippines then became one of the first countries to allocate its own domestic and local-government funds for anticipatory action.</p>
+              <p class="cline"><b>Mechanism</b>Proven EAP first, then local government units allocated budget, shifting AA from a partner project to a state function.</p>
+              <div class="clesson">Lesson for P1: legislative and budget ownership follows demonstrated results. Prove the design, then legislate and fund it.</div>
+              <a class="src" href="https://www.anticipation-hub.org/Documents/Case_Studies/Case-Study-Philippines_Nov_2021.pdf" target="_blank" rel="noopener">Source: Anticipation Hub, 2021 &rarr;</a>
+            </div>
+            <div class="case">
+              <div class="ctop"><span class="cflag">Global</span><span class="chaz">Landscape</span></div>
+              <h4>Government ownership is emerging but uneven</h4>
+              <p>The IFRC's 2025 stocktake of national DRM systems finds that governments are beginning to integrate anticipatory approaches, but ownership is inconsistent, and that success depends on involving the NMHS, NDMA, and finance ministries together in design and monitoring.</p>
+              <p class="cline"><b>Mechanism</b>The report identifies entry points rather than ranking countries, which is why this toolkit leads with a diagnostic and a legal-embedding work plan.</p>
+              <div class="clesson">Lesson for P1: the gap is rarely awareness; it is a standing mandate and a budget line. Those are what this pathway builds.</div>
+              <a class="src" href="https://www.ifrc.org/sites/default/files/2025-09/Strengthening_National_Disaster_Risk_Management_Systems_through_integration_of_anticipatory_action.pdf" target="_blank" rel="noopener">Source: IFRC, 2025 &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pitfall"><b>Common failure ·</b> Naming anticipatory action in a strategy while leaving public finance rules unchanged. The mandate is legally visible and operationally inert, because no official is authorized to disburse before impact.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" id="p2">
+    <div class="wrap">
+      <div class="module">
+        <div class="module-head"><span class="mcode">P2</span><h3>Risk information &amp; triggers</h3>
+          <div class="tags"><span class="tag" data-grp="NMHS">NMHS</span><span class="tag" data-grp="NDMA">NDMA</span></div></div>
+        <p class="mpurpose">A trigger is a decision, taken in advance, on the level of forecast certainty at which the state will commit funds and act. This pathway builds triggers that the national meteorological or hydrological service can own and monitor, connected to the upstream pillars of Early Warnings for All rather than held in a project file.</p>
+        <p class="ew4-tag">Draws on EW4All Pillars 1 to 3 (risk knowledge, monitoring, forecasting) and feeds Pillar 4. <a href="https://earlywarningsforall.org/site/early-warnings-all" target="_blank" rel="noopener">EW4All &rarr;</a></p>
+        <div class="matury"><h4>What "institutionalized" looks like <span class="anch">anchored to the EW4All Maturity Index</span></h4><div class="steps">
+          <div class="mat"><b>Nascent</b><span>No triggers; action follows visible impact.</span></div>
+          <div class="mat"><b>Emerging</b><span>One-hazard, one-project trigger.</span></div>
+          <div class="mat"><b>Established</b><span>Impact-based triggers for priority hazards.</span></div>
+          <div class="mat adv"><b>Advanced</b><span>Service-owned, monitored, revised on a cycle.</span></div>
+        </div></div>
+
+        <div class="tools">
+          <div class="tool live" data-grp="NMHS NDMA">
+            <div class="tool-h"><span class="tool-kind k-template">Template</span><h4>Tool 4: Trigger design worksheet (editable)</h4>
+              <div class="tool-acts"><button class="tbtn" data-act="copy" type="button">Copy</button><button class="tbtn" data-act="word" type="button">Word</button><button class="tbtn" data-act="pdf" type="button">PDF</button></div></div>
+            <div class="tool-b">
+              <p class="tool-lead">One worksheet per priority hazard. The worked example is the two-stage trigger used in the 2020 Bangladesh Jamuna flood pilot. Load it, then adapt to your hazard, so certainty is settled in advance and not renegotiated while the window is closing.</p>
+              <div class="tool-artifact"><div class="t-form">
+                <div class="frow">
+                  <div class="fld"><span class="flabel2">Hazard</span><input class="inp" type="text" placeholder="e.g. riverine flood" data-example="Riverine flood (Jamuna)"></div>
+                  <div class="fld"><span class="flabel2">Area / admin level</span><input class="inp" type="text" data-example="5 districts, Jamuna basin"></div>
+                </div>
+                <div class="frow">
+                  <div class="fld"><span class="flabel2">Forecast source</span><input class="inp" type="text" placeholder="model / agency" data-example="GloFAS + FFWC (Bahadurabad gauge)"></div>
+                  <div class="fld"><span class="flabel2">Basis</span><span class="fopt"><span class="cbox"></span>hazard only &nbsp;&nbsp; <span class="cbox" data-example="1"></span>impact-based</span></div>
+                </div>
+                <div class="fsection">Readiness trigger: earlier, lower certainty</div>
+                <div class="frow">
+                  <div class="fld"><span class="flabel2">Threshold</span><input class="inp" type="text" data-example=">50% prob. of 1-in-5-yr flood"></div>
+                  <div class="fld"><span class="flabel2">Lead time</span><input class="inp" type="text" data-example="~10 days"></div>
+                  <div class="fld"><span class="flabel2">Actions it starts</span><input class="inp" type="text" data-example="Readiness, pre-positioning, staff alert"></div>
+                </div>
+                <div class="fsection">Activation trigger: later, higher certainty</div>
+                <div class="frow">
+                  <div class="fld"><span class="flabel2">Threshold</span><input class="inp" type="text" data-example="FFWC danger level +0.85 m at Bahadurabad"></div>
+                  <div class="fld"><span class="flabel2">Lead time</span><input class="inp" type="text" data-example="~3-5 days"></div>
+                  <div class="fld"><span class="flabel2">Actions it starts</span><input class="inp" type="text" data-example="Cash disbursement, evacuation support"></div>
+                </div>
+                <div class="frow"><div class="fld"><span class="flabel2">Stand-down condition</span><input class="inp" type="text" data-example="Forecast falls below danger level"></div></div>
+                <div class="frow">
+                  <div class="fld"><span class="flabel2">Certainty at activation</span><input class="inp" type="text" data-example="High (danger-level exceedance)"></div>
+                  <div class="fld"><span class="flabel2">Accepted act-in-vain rate</span><input class="inp" type="text" placeholder="%" data-example="Agreed with RC/ERC in advance"></div>
+                </div>
+                <div class="frow">
+                  <div class="fld"><span class="flabel2">Monitors</span><input class="inp" type="text" data-example="FFWC / NMHS"></div>
+                  <div class="fld"><span class="flabel2">Confirms</span><input class="inp" type="text" data-example="NDMA focal point"></div>
+                  <div class="fld"><span class="flabel2">Declares</span><input class="inp" type="text" data-example="Activation authority"></div>
+                </div>
+                <div class="frow"><div class="fld"><span class="flabel2">Review after</span><span class="fopt"><span class="cbox" data-example="1"></span>every activation &nbsp;&nbsp; <span class="cbox"></span>end of season</span></div></div>
+              </div></div>
+              <div class="tool-foot"><button class="btn-wex" type="button" data-on="1">Clear form and fill your own</button></div>
+              <div class="who">// Threshold science needs NMHS / specialist input</div>
+            </div>
+          </div>
+
+          <div class="tool live" data-grp="NMHS" data-eval-note="Missing items are the technical investments to make before triggers are treated as reliable." data-res-url="https://www.anticipation-hub.org/learn" data-res-label="Impact-based forecasting and triggers, Anticipation Hub">
+            <div class="tool-h"><span class="tool-kind k-checklist">Checklist</span><h4>Tool 5: Impact-based forecasting readiness (editable)</h4>
+              <div class="tool-acts"><button class="tbtn" data-act="copy" type="button">Copy</button><button class="tbtn" data-act="word" type="button">Word</button><button class="tbtn" data-act="pdf" type="button">PDF</button></div></div>
+            <div class="tool-b">
+              <p class="tool-lead">The prerequisites a forecast must meet before its triggers can carry a spending decision.</p>
+              <div class="tool-artifact"><ul class="t-check">
+                <li data-guide="Compile past events with their impacts by district; this is what lets a forecast be stated as expected consequences rather than rainfall or river levels alone."><span class="cbox"></span><span class="ci">Historical hazard and impact data linked to administrative units</span></li>
+                <li data-guide="Convene the met service and disaster agency to fix, in writing, the values that count as moderate and severe for each hazard."><span class="cbox"></span><span class="ci">Agreed severity thresholds for each priority hazard</span></li>
+                <li data-guide="Sign a standing data-sharing memorandum so forecasts flow automatically through the risk season, not by ad hoc request."><span class="cbox"></span><span class="ci">A routine data-sharing agreement between the met service and the disaster agency</span></li>
+                <li data-guide="Roster a duty forecaster with a defined line to the activation authority for the full risk window."><span class="cbox"></span><span class="ci">A named forecaster on duty through the risk season</span></li>
+                <li data-guide="Document the exact route from a threshold breach to the person who declares activation, and rehearse it before the season."><span class="cbox"></span><span class="ci">A defined escalation path from forecast to activation decision</span></li>
+              </ul></div>
+              <div class="tool-foot"><button class="btn-eval" type="button">Evaluate your entry and get next steps</button></div>
+              <div class="eval-out" hidden></div>
+              <div class="who">// Owned by NMHS; draws on EW4All Pillars 1 to 3</div>
+            </div>
+          </div>
+
+          <div class="tool live" data-grp="NMHS NDMA">
+            <div class="tool-h"><span class="tool-kind k-primer">Primer</span><h4>Tool 6: Two thresholds, one window (informational guide)</h4>
+              <div class="tool-acts"><button class="tbtn" data-act="copy" type="button">Copy</button><button class="tbtn" data-act="word" type="button">Word</button><button class="tbtn" data-act="pdf" type="button">PDF</button></div></div>
+            <div class="tool-b">
+              <p class="tool-lead">Why frameworks pre-approve two triggers rather than one. Bangladesh and Nepal both used two-step systems, learning from each other.</p>
+              <div class="tool-artifact">
+                <div class="mini-tl">
+                  <div class="mini-line"></div>
+                  <div class="mini-seg" style="left:26%;right:16%"></div>
+                  <div class="mini-node" style="left:26%;background:var(--amber-deep)"></div>
+                  <div class="mini-node" style="left:58%;background:var(--amber-deep)"></div>
+                  <div class="mini-node" style="left:84%;background:var(--crimson)"></div>
+                  <div class="mini-lab" style="left:26%">Readiness trigger</div>
+                  <div class="mini-lab" style="left:58%">Activation trigger</div>
+                  <div class="mini-lab" style="left:84%;color:var(--crimson);font-weight:700">Impact</div>
+                </div>
+                <p style="margin:14px 0 0;font-size:13.5px;color:#C4CBD6;line-height:1.55">A <b>readiness</b> trigger fires earlier at lower certainty and starts preparation and pre-positioning. An <b>activation</b> trigger fires later at higher certainty and authorizes expenditure and delivery. Approving both in advance, with the actions attached to each, lets a system act progressively as certainty rises, instead of negotiating at the point of decision.</p>
+              </div>
+              <div class="who">// Relevant to NMHS, NDMA, NS</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cases">
+          <p class="cases-h">Worked cases</p>
+          <div class="case-grid">
+            <div class="case">
+              <div class="ctop"><span class="cflag">Bangladesh</span><span class="chaz">2020 monsoon flood</span></div>
+              <h4>A two-stage trigger on the Jamuna</h4>
+              <p>On 4 July 2020 the GloFAS 10-day probabilistic forecast gave a greater than 50% chance of a 1-in-5-year flood, activating the readiness stage. Days later the government's FFWC confirmed the Bahadurabad gauge would cross the danger level of +0.85 m, meeting the activation trigger.</p>
+              <p class="cline"><b>Mechanism</b>Two thresholds owned jointly by GloFAS and the national FFWC let the system prepare early, then commit when certainty rose.</p>
+              <div class="clesson">Lesson for P2: pair a probabilistic readiness trigger with a national-gauge activation trigger the government already trusts.</div>
+              <a class="src" href="https://centre.humdata.org/anticipatory-action-in-bangladesh-before-peak-monsoon-flooding/" target="_blank" rel="noopener">Source: Centre for Humanitarian Data &rarr;</a>
+            </div>
+            <div class="case">
+              <div class="ctop"><span class="cflag">Mozambique</span><span class="chaz">Riverine flood</span></div>
+              <h4>National services own the forecast</h4>
+              <p>The Mozambique Red Cross flood EAP draws its forecast from the national meteorological institute (INAM) and water directorate (DNGRH) alongside GloFAS, with triggers set to a five-year return-period discharge on the Limpopo and Zambezi.</p>
+              <p class="cline"><b>Mechanism</b>Trigger monitoring is built on national institutions, not an external feed, which is what makes it durable.</p>
+              <div class="clesson">Lesson for P2: route the trigger through the NMHS and hydrological service so the capability stays after the project ends.</div>
+              <a class="src" href="https://www.anticipation-hub.org/experience" target="_blank" rel="noopener">Source: IFRC EAP / Anticipation Hub &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pitfall"><b>Common failure ·</b> Setting a trigger without agreeing, in advance and in writing, the acceptable rate of acting in vain. Forecasts are probabilistic, so some activations will not be followed by the hazard. If that cost is not accepted by decision-makers beforehand, the first non-verifying forecast is read as failure and the framework loses political support.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" id="p3">
+    <div class="wrap">
+      <div class="module">
+        <div class="module-head"><span class="mcode">P3</span><h3>Financing &amp; social protection</h3>
+          <div class="tags"><span class="tag" data-grp="MoF">Ministry of Finance</span><span class="tag" data-grp="NDMA">NDMA</span><span class="tag" data-grp="NS">NS &amp; partners</span></div></div>
+        <p class="mpurpose">Anticipatory action fails more often on finance than on forecasts. The money must be committed before the forecast and able to disburse within the lead time. This pathway sets out the instruments and criteria for that capability, from the Movement's own financing (the IFRC-DREF Anticipatory Pillar) through to the domestic budget lines and social protection systems that finance ministries already operate.</p>
+        <p class="ew4-tag">Pillar 4 asks that anticipatory action be linked, where possible, to pre-arranged finance and social protection systems. <a href="https://www.ifrc.org/forecast-based-action" target="_blank" rel="noopener">IFRC-DREF Anticipatory Pillar &rarr;</a></p>
+        <div class="matury"><h4>What "institutionalized" looks like <span class="anch">anchored to the EW4All Maturity Index</span></h4><div class="steps">
+          <div class="mat"><b>Nascent</b><span>All money is post-impact.</span></div>
+          <div class="mat"><b>Emerging</b><span>Pre-arranged only via partner projects (e.g. DREF, CERF).</span></div>
+          <div class="mat"><b>Established</b><span>National line disburses on a trigger.</span></div>
+          <div class="mat adv"><b>Advanced</b><span>Domestic finance and social protection pay in-window.</span></div>
+        </div></div>
+
+        <div class="tools">
+          <div class="tool live" data-grp="NS NDMA MoF">
+            <div class="tool-h"><span class="tool-kind k-primer">Primer</span><h4>Tool 7: The IFRC-DREF Anticipatory Pillar: the Movement's own route (informational guide)</h4>
+              <div class="tool-acts"><button class="tbtn" data-act="copy" type="button">Copy</button><button class="tbtn" data-act="word" type="button">Word</button><button class="tbtn" data-act="pdf" type="button">PDF</button></div></div>
+            <div class="tool-b">
+              <p class="tool-lead">For a National Society, this is usually the first pre-arranged financing available, and often the bridge that lets a government see forecast-based release work before it builds its own. Launched in 2018, it releases funds automatically once a validated trigger is met.</p>
+              <div class="tool-artifact"><div class="t-spec">
+                <div class="srow top"><span class="sk">Three windows</span><span class="sv"><ul>
+                  <li><b>Early Action Protocol (EAP):</b> full plan, up to CHF 500,000, validated in advance</li>
+                  <li><b>Simplified EAP (sEAP):</b> lighter, lower budget, shorter life; up to three per National Society, one hazard each</li>
+                  <li><b>DREF for imminent events:</b> for hazards forecast at short notice without a pre-validated protocol</li>
+                </ul></span></div>
+                <div class="srow top"><span class="sk">Validation</span><span class="sv">EAPs undergo technical review by IFRC sectoral experts against standardized quality criteria, then approval by a Validation Committee that includes Partner National Societies and the RCRC Climate Centre.</span></div>
+                <div class="srow"><span class="sk">Release</span><span class="sv">Automatic, once the pre-agreed forecast trigger is reached. No case-by-case appeal.</span></div>
+                <div class="srow top"><span class="sk">Safeguards</span><span class="sv">A "no regret" principle (funds are not returned if the hazard does not verify), and a "stop mechanism" for protocols with more than three days lead time, to halt further action if the forecast recedes.</span></div>
+                <div class="srow"><span class="sk">After a trigger</span><span class="sv">The National Society revises and re-validates the EAP, feeding the review loop (L).</span></div>
+              </div></div>
+              <p class="t-note">The DREF Anticipatory Pillar functions as an interim financing mechanism. Institutionalization entails the development of a domestic instrument that operates alongside it and progressively assumes the primary financing role.</p>
+              <div class="who">// NS-led; NDMA and MoF observe how automatic release works</div>
+            </div>
+          </div>
+
+          <div class="tool live" data-grp="MoF NDMA">
+            <div class="tool-h"><span class="tool-kind k-primer">Primer</span><h4>Tool 8: Pre-arranged financing options (informational guide)</h4>
+              <div class="tool-acts"><button class="tbtn" data-act="copy" type="button">Copy</button><button class="tbtn" data-act="word" type="button">Word</button><button class="tbtn" data-act="pdf" type="button">PDF</button></div></div>
+            <div class="tool-b">
+              <p class="tool-lead">A finance ministry's menu, from external Movement and UN funds through to domestic instruments. Each option is tested on one question: can it release funds on a forecast and reach deliverers within the lead time?</p>
+              <div class="tool-artifact"><div class="t-scroll"><table class="t-table">
+                <thead><tr><th>Instrument</th><th class="c">Speed</th><th class="c">Scale</th><th>Condition</th></tr></thead>
+                <tbody>
+                  <tr><td>IFRC-DREF Anticipatory Pillar (EAP / sEAP)</td><td class="c"><span class="pill pill-high">high</span></td><td class="c"><span class="pill pill-dref">≤CHF 500k</span></td><td>NS route; validated EAP</td></tr>
+                  <tr><td>CERF / pooled fund anticipatory window</td><td class="c"><span class="pill pill-high">high</span></td><td class="c"><span class="pill pill-med">med / high</span></td><td>UN route; pre-endorsed framework</td></tr>
+                  <tr><td>Dedicated domestic AA budget line</td><td class="c"><span class="pill pill-high">high</span></td><td class="c"><span class="pill pill-set">policy-set</span></td><td>Annual, known hazards</td></tr>
+                  <tr><td>Disaster fund AA window</td><td class="c"><span class="pill pill-high">high</span></td><td class="c"><span class="pill pill-med">med / high</span></td><td>Ring-fenced, trigger-linked</td></tr>
+                  <tr><td>Shock-responsive social protection</td><td class="c"><span class="pill pill-high">high</span></td><td class="c"><span class="pill pill-high">high</span></td><td>Forecast-based top-up</td></tr>
+                  <tr><td>Sovereign risk transfer / insurance</td><td class="c"><span class="pill pill-med">med</span></td><td class="c"><span class="pill pill-high">high</span></td><td>Parametric; manage basis risk</td></tr>
+                  <tr><td>Contingent credit (intl. financial inst.)</td><td class="c"><span class="pill pill-med">med</span></td><td class="c"><span class="pill pill-high">high</span></td><td>Drawn on declaration</td></tr>
+                </tbody>
+              </table></div></div>
+              <p class="t-note">Test each option: released on a forecast? reaches the deliverer within the lead time? replenishment rule? audit basis for spending before an event? The top two rows are the usual starting point; the rest are the destination.</p>
+              <div class="who">// Structuring risk transfer needs risk-finance specialists</div>
+            </div>
+          </div>
+
+          <div class="tool live" data-grp="MoF NDMA NS">
+            <div class="tool-h"><span class="tool-kind k-template">Template</span><h4>Tool 9: Build vs Fuel budget split (editable)</h4>
+              <div class="tool-acts"><button class="tbtn" data-act="copy" type="button">Copy</button><button class="tbtn" data-act="word" type="button">Word</button><button class="tbtn" data-act="pdf" type="button">PDF</button></div></div>
+            <div class="tool-b">
+              <p class="tool-lead">Separate the recurrent cost of the standing capability (Build) from the pre-committed activation money (Fuel). A budget that funds one and starves the other stalls. Load the example to see a typical split.</p>
+              <div class="tool-artifact"><div class="t-form">
+                <div class="fsection">Build: standing capacity (recurrent budget)</div>
+                <div class="frow"><div class="fld"><span class="flabel2">Trigger maintenance (NMHS)</span><input class="inp" type="text" placeholder="source" data-example="Recurrent NMHS budget"></div><div class="fld"><span class="flabel2">Owner</span><input class="inp" type="text" data-example="NMHS"></div></div>
+                <div class="frow"><div class="fld"><span class="flabel2">Protocol upkeep &amp; simulations</span><input class="inp" type="text" placeholder="source" data-example="NDMA recurrent budget"></div><div class="fld"><span class="flabel2">Owner</span><input class="inp" type="text" data-example="NDMA"></div></div>
+                <div class="frow"><div class="fld"><span class="flabel2">Coordination secretariat</span><input class="inp" type="text" placeholder="source" data-example="NDMA recurrent budget"></div><div class="fld"><span class="flabel2">Owner</span><input class="inp" type="text" data-example="NDMA"></div></div>
+                <div class="fsection">Fuel: activation, pre-committed</div>
+                <div class="frow"><div class="fld"><span class="flabel2">Early actions per protocol</span><input class="inp" type="text" placeholder="source / ceiling" data-example="AA budget line + DREF Anticipatory Pillar (≤CHF 500k)"></div><div class="fld"><span class="flabel2">Releases on</span><span class="fopt">activation trigger</span></div></div>
+                <div class="frow"><div class="fld"><span class="flabel2">Pre-positioning / readiness</span><input class="inp" type="text" placeholder="source / ceiling" data-example="Contingency reserve window"></div><div class="fld"><span class="flabel2">Releases on</span><span class="fopt">readiness trigger</span></div></div>
+              </div></div>
+              <p class="t-note">Fuel is committed before the season, not appropriated after a forecast.</p>
+              <div class="tool-foot"><button class="btn-wex" type="button" data-on="1">Clear form and fill your own</button></div>
+              <div class="who">// Owned by MoF with NDMA</div>
+            </div>
+          </div>
+
+          <div class="tool live" data-grp="MoF NS" data-eval-note="Each missing item blocks forecast-based payment at scale through social protection." data-res-url="https://www.anticipation-hub.org/experience/evidence-database/evidence-list" data-res-label="Evidence on anticipatory cash and social protection, Anticipation Hub">
+            <div class="tool-h"><span class="tool-kind k-checklist">Checklist</span><h4>Tool 10: Social-protection linkage (editable)</h4>
+              <div class="tool-acts"><button class="tbtn" data-act="copy" type="button">Copy</button><button class="tbtn" data-act="word" type="button">Word</button><button class="tbtn" data-act="pdf" type="button">PDF</button></div></div>
+            <div class="tool-b">
+              <p class="tool-lead">Whether an existing cash transfer system can deliver a forecast-based payment before impact, which is the fastest route to national scale.</p>
+              <div class="tool-artifact"><ul class="t-check">
+                <li data-guide="Confirm the social registry can be filtered by the areas a forecast flags, so payments follow exposure rather than the standing caseload."><span class="cbox"></span><span class="ci">The registry can be queried by forecast-exposed area</span></li>
+                <li data-guide="Decide in advance whether to top up existing beneficiaries (vertical) or temporarily add exposed households (horizontal), and write the rule into the program's operations manual." data-case="Precedent: ahead of flooding in Pakistan, the Red Cross delivered a forecast-based cash top-up to households already enrolled in the national social-protection program (BISP), a vertical expansion."><span class="cbox"></span><span class="ci">A vertical (top-up) or horizontal (temporary caseload) rule is agreed</span></li>
+                <li data-guide="Time a test payment end to end; if the channel is slower than the lead time, pre-position or switch channels. In Bangladesh, mobile money (bKash) delivered a ~$53 transfer within the window."><span class="cbox"></span><span class="ci">The payment channel executes within the lead time</span></li>
+                <li data-guide="Connect the P2 trigger to the program's payment-authorization step so a threshold breach can start disbursement without a separate approval chain."><span class="cbox"></span><span class="ci">The trigger is linked to the program's release authority</span></li>
+              </ul></div>
+              <div class="tool-foot"><button class="btn-eval" type="button">Evaluate your entry and get next steps</button></div>
+              <div class="eval-out" hidden></div>
+              <div class="who">// MoF with the social protection ministry</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cases">
+          <p class="cases-h">Worked cases</p>
+          <div class="case-grid">
+            <div class="case">
+              <div class="ctop"><span class="cflag">Bangladesh</span><span class="chaz">2020 flood · CERF</span></div>
+              <h4>Cash before the peak, at speed</h4>
+              <p>CERF released about US$5.2 million on 4 July 2020, roughly two weeks before the main flood peak. WFP sent a one-off transfer of about US$53 (BDT 4,500) to over 23,000 ultra-poor households via mobile money, and the pilot reached some 220,000 people ahead of and during peak flooding.</p>
+              <p class="cline"><b>Mechanism</b>A pre-endorsed framework fixed in advance how much money went to which agency for what action, so release followed the trigger automatically.</p>
+              <div class="clesson">Lesson for P3: pre-agree the allocation and the channel before the season; speed comes from decisions already taken.</div>
+              <a class="src" href="https://www.unocha.org/bangladesh-monsoon-flooding-2020-anticipatory-action-pilot" target="_blank" rel="noopener">Source: OCHA &rarr;</a>
+            </div>
+            <div class="case">
+              <div class="ctop"><span class="cflag">Mongolia</span><span class="chaz">Dzud (severe winter)</span></div>
+              <h4>Early action outperformed response, measurably</h4>
+              <p>An FAO and IFRC evaluation of the 2020 dzud found benefit-cost ratios of 1.05 for Mongolia Red Cross anticipatory action and 1.26 for FAO anticipatory action, with early action helping herder households avoid distress sales of livestock.</p>
+              <p class="cline"><b>Mechanism</b>Pre-arranged cash and livestock support released on a winter-severity forecast, before herds were lost.</p>
+              <div class="clesson">Lesson for P3: the return-on-investment evidence is the argument that unlocks a domestic budget line. Carry it into the P1 advocacy brief.</div>
+              <a class="src" href="https://www.anticipation-hub.org/experience/evidence-database/evidence-list" target="_blank" rel="noopener">Source: Anticipation Hub evidence database &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pitfall"><b>Common failure ·</b> Financing described as pre-arranged that cannot disburse within the lead time. Funds that reach implementers after the hazard has arrived finance response, not anticipation, regardless of how they are labeled.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" id="p4">
+    <div class="wrap">
+      <div class="module">
+        <div class="module-head"><span class="mcode">P4</span><h3>Operational capacity</h3>
+          <div class="tags"><span class="tag" data-grp="NDMA">NDMA</span><span class="tag" data-grp="NS">NS &amp; partners</span></div></div>
+        <p class="mpurpose">The protocol is where mandate, forecast, and finance meet a deadline. This pathway converts a trigger into pre-agreed actions with named owners, pre-positioned resources, and a stand-down rule, then verifies the sequence through simulation before a live forecast tests it. The Early Action Protocol is the Movement's standard instrument, and the model this pathway builds on.</p>
+        <p class="ew4-tag">Pillar 4 asks for AA to be integrated into contingency plans and SOPs and for institutional and operational capacities to be strengthened. National Society EAPs are validated through the IFRC-DREF process.</p>
+        <div class="matury"><h4>What "institutionalized" looks like <span class="anch">anchored to the EW4All Maturity Index</span></h4><div class="steps">
+          <div class="mat"><b>Nascent</b><span>No pre-agreed actions; improvised.</span></div>
+          <div class="mat"><b>Emerging</b><span>Draft protocol, never tested.</span></div>
+          <div class="mat"><b>Established</b><span>Approved, roles set, simulated.</span></div>
+          <div class="mat adv"><b>Advanced</b><span>Activated and refined across seasons.</span></div>
+        </div></div>
+
+        <div class="tools">
+          <div class="tool live" data-grp="NDMA NS">
+            <div class="tool-h"><span class="tool-kind k-template">Template</span><h4>Tool 11: Early Action Protocol skeleton (editable)</h4>
+              <div class="tool-acts"><button class="tbtn" data-act="copy" type="button">Copy</button><button class="tbtn" data-act="word" type="button">Word</button><button class="tbtn" data-act="pdf" type="button">PDF</button></div></div>
+            <div class="tool-b">
+              <p class="tool-lead">The minimum content an Early Action Protocol (EAP) needs to execute without its authors in the room, structured to match the IFRC-DREF EAP model. The worked example is the Bangladesh Jamuna flood protocol.</p>
+              <div class="tool-artifact"><div class="t-num">
+                <div class="nrow"><span class="nn">1</span><span class="nlabel">Hazard and area</span><input class="inp" type="text" data-example="Riverine flood, Jamuna basin, 5 districts"></div>
+                <div class="nrow"><span class="nn">2</span><span class="nlabel">Trigger (readiness and activation)</span><span class="nref">ref P2 trigger worksheet</span></div>
+                <div class="nrow"><span class="nn">3</span><span class="nlabel">Lead time available</span><input class="inp" type="text" data-example="5-10 days (two-stage)"><span class="nref">governs which actions are feasible</span></div>
+                <div class="nrow"><span class="nn">4</span><span class="nlabel">Target group and selection</span><input class="inp" type="text" data-example="Ultra-poor flood-exposed char households"></div>
+                <div class="nrow"><span class="nn">5</span><span class="nlabel">Early actions, each doable within the lead time</span>
+                  <div class="t-scroll nsub"><table class="t-table">
+                    <thead><tr><th>Action</th><th>Owner</th><th>Starts on</th><th>Resources</th><th>Complete when</th></tr></thead>
+                    <tbody>
+                      <tr><td class="in"><input class="inp" data-example="Unconditional cash ~$53"></td><td class="in"><input class="inp" data-example="BDRCS / WFP"></td><td class="in"><input class="inp" data-example="Activation trigger"></td><td class="in"><input class="inp" data-example="Mobile money (bKash)"></td><td class="in"><input class="inp" data-example="Household receives funds"></td></tr>
+                      <tr><td class="in"><input class="inp" data-example="Livestock feed &amp; flood-proof storage"></td><td class="in"><input class="inp" data-example="FAO"></td><td class="in"><input class="inp" data-example="Readiness trigger"></td><td class="in"><input class="inp" data-example="Pre-positioned stock"></td><td class="in"><input class="inp" data-example="Assets protected"></td></tr>
+                    </tbody>
+                  </table></div>
+                </div>
+                <div class="nrow"><span class="nn">6</span><span class="nlabel">Pre-positioned stock / cash</span><input class="inp" type="text" data-example="CERF-funded cash float; FAO kits"></div>
+                <div class="nrow"><span class="nn">7</span><span class="nlabel">Activation sequence</span><span class="nref">ref Activation SOP</span></div>
+                <div class="nrow"><span class="nn">8</span><span class="nlabel">Stand-down and act-in-vain handling</span><input class="inp" type="text" data-example="Forecast below danger level; no-regret retained"></div>
+                <div class="nrow"><span class="nn">9</span><span class="nlabel">Fuel budget and release authority</span><span class="nref">ref P3 financing</span></div>
+                <div class="nrow"><span class="nn">10</span><span class="nlabel">Review and revision date</span><span class="nref">after every activation</span></div>
+              </div></div>
+              <div class="tool-foot"><button class="btn-wex" type="button" data-on="1">Clear form and fill your own</button></div>
+              <div class="who">// NDMA with NS; based on the IFRC-DREF EAP model</div>
+            </div>
+          </div>
+
+          <div class="tool live" data-grp="NDMA NS">
+            <div class="tool-h"><span class="tool-kind k-primer">Reference</span><h4>Tool 12: Activation sequence, one page (informational guide)</h4>
+              <div class="tool-acts"><button class="tbtn" data-act="copy" type="button">Copy</button><button class="tbtn" data-act="word" type="button">Word</button><button class="tbtn" data-act="pdf" type="button">PDF</button></div></div>
+            <div class="tool-b">
+              <p class="tool-lead">The hours after a trigger, fixed in advance so the sequence is not rebuilt under pressure. This is the delay that most often consumes the window.</p>
+              <div class="tool-artifact"><div class="tl">
+                <div class="tstep"><span class="ttime">T-0</span><span class="tdot"></span><div class="tbody"><b>Trigger reached</b><span>The meteorological service notifies the NDMA focal point.</span></div></div>
+                <div class="tstep"><span class="ttime">T+2h</span><span class="tdot"></span><div class="tbody"><b>Confirm and convene</b><span>NDMA confirms and alerts the activation authority.</span></div></div>
+                <div class="tstep"><span class="ttime">T+4h</span><span class="tdot"></span><div class="tbody"><b>Declare activation</b><span>The authorized official signs; Fuel is released (P3).</span></div></div>
+                <div class="tstep"><span class="ttime">T+6h</span><span class="tdot"></span><div class="tbody"><b>Notify deliverers</b><span>National Society and local government receive the go and target lists.</span></div></div>
+                <div class="tstep"><span class="ttime">T+</span><span class="tdot"></span><div class="tbody"><b>Deliver early actions</b><span>Completed per the protocol, within the lead time.</span></div></div>
+                <div class="tstep"><span class="ttime">Close</span><span class="tdot"></span><div class="tbody"><b>Stand-down</b><span>Record actions, spend, and reach for the review (L).</span></div></div>
+              </div></div>
+              <p class="t-note">Each step names its owner in advance. No step waits on a new meeting.</p>
+              <div class="who">// Owned by NDMA</div>
+            </div>
+          </div>
+
+          <div class="tool live" data-grp="NDMA NS NMHS" data-eval-note="Each unchecked step is untested; do not activate for real until all are cleared." data-res-url="https://www.anticipation-hub.org/experience/early-action/early-action-database/ea-list" data-res-label="Early actions and lead times by country, Anticipation Hub">
+            <div class="tool-h"><span class="tool-kind k-checklist">Checklist</span><h4>Tool 13: Simulation exercise (editable)</h4>
+              <div class="tool-acts"><button class="tbtn" data-act="copy" type="button">Copy</button><button class="tbtn" data-act="word" type="button">Word</button><button class="tbtn" data-act="pdf" type="button">PDF</button></div></div>
+            <div class="tool-b">
+              <p class="tool-lead">Test the full chain from trigger to delivery against the clock before a live forecast does. Every stall point becomes a protocol fix.</p>
+              <div class="tool-artifact"><ul class="t-check">
+                <li data-guide="Use a real past forecast or a plausible synthetic one, so the exercise stresses the actual decision rather than a simplified version."><span class="cbox"></span><span class="ci">Inject a realistic forecast that crosses the trigger</span></li>
+                <li data-guide="Stopwatch every step from notification to delivery; the total must fit inside the lead time with margin."><span class="cbox"></span><span class="ci">Time each hand-off against the lead time</span></li>
+                <li data-guide="Attempt the actual disbursement steps in test mode. Finance is where most simulations stall."><span class="cbox"></span><span class="ci">Attempt a dry-run fund release</span></li>
+                <li data-guide="Record every delay and rewrite the protocol or SOP before the next season; an unfixed stall will recur during a live activation."><span class="cbox"></span><span class="ci">Log every stall point and fix it in the protocol</span></li>
+              </ul></div>
+              <div class="tool-foot"><button class="btn-eval" type="button">Evaluate your entry and get next steps</button></div>
+              <div class="eval-out" hidden></div>
+              <div class="who">// NDMA, NMHS, NS; use existing simulation toolkits</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cases">
+          <p class="cases-h">Worked cases</p>
+          <div class="case-grid">
+            <div class="case">
+              <div class="ctop"><span class="cflag">Bangladesh</span><span class="chaz">2020 flood · EAP</span></div>
+              <h4>A National Society protocol, activated early</h4>
+              <p>The Bangladesh Red Crescent Society activated its Early Action Protocol on 25 June 2020, ahead of some of the most extreme and protracted monsoon floods on record, reaching char households along the Jamuna with a one-off unconditional cash transfer before peak flooding.</p>
+              <p class="cline"><b>Mechanism</b>A pre-approved EAP with defined triggers and actions let the National Society move before impact, and its triggers were later adopted by WFP to avoid duplication.</p>
+              <div class="clesson">Lesson for P4: a validated EAP is a shared asset; other actors build on its triggers and targeting.</div>
+              <a class="src" href="https://doi.org/10.2166/nh.2023.111" target="_blank" rel="noopener">Source: Hydrology Research, 2023 &rarr;</a>
+            </div>
+            <div class="case">
+              <div class="ctop"><span class="cflag">Zambia</span><span class="chaz">Flood · light activation</span></div>
+              <h4>Testing the protocol before full commitment</h4>
+              <p>After the Zambia Red Cross flood EAP was validated by the FbA by the DREF committee in late 2020, the National Society performed a first "light activation" in February 2021, running readiness and pre-positioning steps before a full activation was warranted.</p>
+              <p class="cline"><b>Mechanism</b>The readiness stage allowed the system to exercise the chain at low stakes, surfacing fixes before a severe event.</p>
+              <div class="clesson">Lesson for P4: treat the first activations as live tests; the point is to find and fix the stall points.</div>
+              <a class="src" href="https://www.preventionweb.net/news/zambias-early-action-protocols-practice" target="_blank" rel="noopener">Source: PreventionWeb &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pitfall"><b>Common failure ·</b> Selecting early actions that cannot be completed within the lead time the trigger provides. An action requiring ten days of implementation against a five-day forecast horizon belongs in the response plan; its inclusion in a protocol guarantees late or partial delivery.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" id="p5">
+    <div class="wrap">
+      <div class="module">
+        <div class="module-head"><span class="mcode">P5</span><h3>Coordination &amp; governance</h3>
+          <div class="tags"><span class="tag" data-grp="NDMA">NDMA</span><span class="tag" data-grp="NS">NS &amp; partners</span></div></div>
+        <p class="mpurpose">The other four pathways sit in different institutions; coordination is what makes them one system. This pathway gives anticipatory action a standing, government-chaired home with the authority to decide activations and the reach to connect a national trigger to local early action, so the capability does not depend on any single project or person.</p>
+        <p class="ew4-tag">Pillar 4 calls for an inter-ministerial working group and for integration of AA into district and municipal planning. <a href="https://earlywarningsforall.org/site/early-warnings-all/early-warnings-all-programmatic-framework-country-level-implementation/programmatic-framework-pillar-4" target="_blank" rel="noopener">Framework &rarr;</a></p>
+        <div class="matury"><h4>What "institutionalized" looks like <span class="anch">anchored to the EW4All Maturity Index</span></h4><div class="steps">
+          <div class="mat"><b>Nascent</b><span>No forum; efforts are siloed.</span></div>
+          <div class="mat"><b>Emerging</b><span>A group meets, holds no mandate.</span></div>
+          <div class="mat"><b>Established</b><span>Government-chaired group on a cadence.</span></div>
+          <div class="mat adv"><b>Advanced</b><span>Decides activations; links to local action.</span></div>
+        </div></div>
+
+        <div class="tools">
+          <div class="tool live" data-grp="NDMA NS">
+            <div class="tool-h"><span class="tool-kind k-template">Template</span><h4>Tool 14: Technical working group terms of reference (editable)</h4>
+              <div class="tool-acts"><button class="tbtn" data-act="copy" type="button">Copy</button><button class="tbtn" data-act="word" type="button">Word</button><button class="tbtn" data-act="pdf" type="button">PDF</button></div></div>
+            <div class="tool-b">
+              <p class="tool-lead">The founding document of the coordination body. Where it is hosted and who chairs it determine whether it can decide or only advise. Load the example for a model government-hosted secretariat.</p>
+              <div class="tool-artifact"><div class="t-form">
+                <div class="frow"><div class="fld"><span class="flabel2">Chaired by</span><input class="inp" type="text" data-example="NDMA Director-General"></div><div class="fld"><span class="flabel2">Secretariat hosted at</span><input class="inp" type="text" data-example="NDMA Anticipatory Action Unit"></div></div>
+                <div class="frow"><div class="fld"><span class="flabel2">Members (name the seats)</span><input class="inp" type="text" data-example="NMHS, MoF, social protection, NS, key line ministries, local govt reps"></div></div>
+                <div class="frow"><div class="fld"><span class="flabel2">Meeting cadence</span><input class="inp" type="text" data-example="Quarterly + on activation"></div><div class="fld"><span class="flabel2">Quorum</span><input class="inp" type="text" data-example="Chair + NMHS + MoF + NS"></div></div>
+                <div class="fsection">Decision rights (the part that gives it teeth)</div>
+                <div class="frow"><div class="fld"><span class="flabel2">Approves triggers &amp; protocols</span><span class="fopt"><span class="cbox" data-example="1"></span>yes</span></div><div class="fld"><span class="flabel2">Decides / ratifies activation</span><span class="fopt"><span class="cbox" data-example="1"></span>yes</span></div></div>
+                <div class="frow"><div class="fld"><span class="flabel2">Commissions post-activation review</span><span class="fopt"><span class="cbox" data-example="1"></span>yes</span></div><div class="fld"><span class="flabel2">Reports to</span><input class="inp" type="text" data-example="National DRM council / cabinet"></div></div>
+              </div></div>
+              <div class="tool-foot"><button class="btn-wex" type="button" data-on="1">Clear form and fill your own</button></div>
+              <div class="who">// Owned by NDMA; government-hosted, not partner-hosted</div>
+            </div>
+          </div>
+
+          <div class="tool live" data-grp="NDMA NS">
+            <div class="tool-h"><span class="tool-kind k-template">Template</span><h4>Tool 15: Local-to-national alignment (editable)</h4>
+              <div class="tool-acts"><button class="tbtn" data-act="copy" type="button">Copy</button><button class="tbtn" data-act="word" type="button">Word</button><button class="tbtn" data-act="pdf" type="button">PDF</button></div></div>
+            <div class="tool-b">
+              <p class="tool-lead">Anticipatory action is delivered locally but triggered nationally. This tool checks that the two levels are connected on the points where a break stops delivery. Set each status and name the gap and owner.</p>
+              <div class="tool-artifact"><div class="t-scroll"><table class="t-table">
+                <thead><tr><th>Link between national and local</th><th style="width:130px">Status</th><th>Gap &amp; owner</th></tr></thead>
+                <tbody>
+                  <tr><td>Local governments know their trigger and their role at activation</td><td class="in"><select class="sel" data-example="Partial"><option value="">-</option><option>In place</option><option>Partial</option><option>Missing</option></select></td><td class="in"><input class="inp" data-example="Brief 26 provincial focal points, NDMA"></td></tr>
+                  <tr><td>Local early-action plans map to the national protocol</td><td class="in"><select class="sel" data-example="Partial"><option value="">-</option><option>In place</option><option>Partial</option><option>Missing</option></select></td><td class="in"><input class="inp" data-example="Align municipal plans to EAP, local govt + NS"></td></tr>
+                  <tr><td>Funds can reach the local deliverer within the lead time</td><td class="in"><select class="sel" data-example="Missing"><option value="">-</option><option>In place</option><option>Partial</option><option>Missing</option></select></td><td class="in"><input class="inp" data-example="Pre-position local cash float, MoF"></td></tr>
+                  <tr><td>Community feedback returns to the national review (L)</td><td class="in"><select class="sel" data-example="Partial"><option value="">-</option><option>In place</option><option>Partial</option><option>Missing</option></select></td><td class="in"><input class="inp" data-example="Set feedback route into TWG, NS"></td></tr>
+                </tbody>
+              </table></div></div>
+              <div class="tool-foot"><button class="btn-wex" type="button" data-on="1">Clear form and fill your own</button></div>
+              <div class="who">// NDMA with local government and NS</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cases">
+          <p class="cases-h">Worked cases</p>
+          <div class="case-grid">
+            <div class="case">
+              <div class="ctop"><span class="cflag">Nepal</span><span class="chaz">Monsoon flood</span></div>
+              <h4>Five agencies, one framework, three tiers of government</h4>
+              <p>Nepal's anticipatory action framework brought five UN agencies together with the Nepal Red Cross and national NGOs, working with federal, provincial, and local authorities to deliver cash and services to over 80,000 people across 23 flood-prone municipalities, financed by up to US$6.7 million in CERF funds released on a two-step trigger.</p>
+              <p class="cline"><b>Mechanism</b>A single pre-endorsed framework coordinated many actors and all three tiers of government around one trigger and one plan.</p>
+              <div class="clesson">Lesson for P5: coordination is a document with decision rights and a shared trigger, not a series of meetings.</div>
+              <a class="src" href="https://www.anticipation-hub.org/resources/anticipatory-action-framework-nepal-pilot" target="_blank" rel="noopener">Source: Anticipation Hub &rarr;</a>
+            </div>
+            <div class="case">
+              <div class="ctop"><span class="cflag">Philippines</span><span class="chaz">Typhoon</span></div>
+              <h4>National protocol reaching down to local budgets</h4>
+              <p>The Typhoon EAP supported early action in high-risk municipalities across 26 provinces, and local government units began allocating their own funds, connecting a nationally-designed protocol to locally-held budgets and delivery.</p>
+              <p class="cline"><b>Mechanism</b>Local governments held budget and delivery roles, giving the national trigger a funded local response.</p>
+              <div class="clesson">Lesson for P5: the strongest alignment is when local government holds budget and role, not only information.</div>
+              <a class="src" href="https://www.anticipation-hub.org/Documents/Case_Studies/Case-Study-Philippines_Nov_2021.pdf" target="_blank" rel="noopener">Source: Anticipation Hub, 2021 &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pitfall"><b>Common failure ·</b> A working group that coordinates but cannot decide. If activation still requires assembling a new committee under time pressure, the coordination structure adds a delay to the very moment it exists to speed up.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" id="pL">
+    <div class="wrap">
+      <div class="module">
+        <div class="module-head"><span class="mcode">L</span><h3>Review, learning &amp; M&amp;E</h3>
+          <div class="tags"><span class="tag" data-grp="NDMA">NDMA</span><span class="tag" data-grp="NMHS">NMHS</span><span class="tag" data-grp="NS">NS &amp; partners</span></div></div>
+        <p class="mpurpose">Institutionalization is proven or lost in the review loop. A system that never examines whether its trigger fired in time, whether its actions landed, and whether the money moved, cannot improve, and cannot show a finance ministry why to keep funding it. This module closes the operating cycle: it turns each activation into evidence that recalibrates the trigger, the protocol, and the budget, and re-scores maturity on a schedule.</p>
+        <p class="ew4-tag">Aligns to the EW4All effectiveness dimensions, relevance, timeliness, accuracy, accessibility, actionability, and responsiveness, and to the Movement principle that each EAP activation is used to collect data and revalidate the protocol. <a href="https://www.anticipation-hub.org/learn/methodology/red-cross-red-crescent-fbf-practitioner-manual" target="_blank" rel="noopener">FbF Practitioner Manual &rarr;</a></p>
+        <div class="matury"><h4>What "institutionalized" looks like <span class="anch">anchored to the EW4All Maturity Index</span></h4><div class="steps">
+          <div class="mat"><b>Nascent</b><span>No review; activations leave no record.</span></div>
+          <div class="mat"><b>Emerging</b><span>Ad hoc after-action notes, not acted on.</span></div>
+          <div class="mat"><b>Established</b><span>Standard review after each activation, feeding revisions.</span></div>
+          <div class="mat adv"><b>Advanced</b><span>Scheduled re-scoring; evidence drives budget and design.</span></div>
+        </div></div>
+
+        <div class="tools">
+          <div class="tool live" data-grp="NDMA NMHS NS">
+            <div class="tool-h"><span class="tool-kind k-template">Template</span><h4>Tool 16: Post-activation review (editable)</h4>
+              <div class="tool-acts"><button class="tbtn" data-act="copy" type="button">Copy</button><button class="tbtn" data-act="word" type="button">Word</button><button class="tbtn" data-act="pdf" type="button">PDF</button></div></div>
+            <div class="tool-b">
+              <p class="tool-lead">Complete this within two weeks of every activation, verified or not. It is the input that keeps the trigger and protocol honest. Load the example for a completed model.</p>
+              <div class="tool-artifact"><div class="t-form">
+                <div class="frow"><div class="fld"><span class="flabel2">Hazard &amp; date</span><input class="inp" type="text" data-example="Riverine flood, July 2020"></div><div class="fld"><span class="flabel2">Trigger(s) that fired</span><input class="inp" type="text" data-example="Readiness (GloFAS) + activation (FFWC danger level)"></div></div>
+                <div class="fsection">Did the system perform? (EW4All effectiveness dimensions)</div>
+                <div class="frow"><div class="fld"><span class="flabel2">Timeliness: lead time actually achieved</span><input class="inp" type="text" data-example="Cash before peak; readiness ~2 weeks out"></div></div>
+                <div class="frow"><div class="fld"><span class="flabel2">Accuracy: did the hazard verify?</span><input class="inp" type="text" data-example="Yes, among most severe floods on record"></div><div class="fld"><span class="flabel2">Act-in-vain?</span><span class="fopt"><span class="cbox"></span>yes &nbsp; <span class="cbox" data-example="1"></span>no</span></div></div>
+                <div class="frow"><div class="fld"><span class="flabel2">Actionability: actions completed in window</span><input class="inp" type="text" data-example="Cash to 23,000+ households; some targeting delays"></div></div>
+                <div class="frow"><div class="fld"><span class="flabel2">Accessibility / reach: people reached</span><input class="inp" type="text" data-example="~220,000 people"></div><div class="fld"><span class="flabel2">Spend vs budget</span><input class="inp" type="text" data-example="~$5.2m CERF released"></div></div>
+                <div class="fsection">So what changes?</div>
+                <div class="frow"><div class="fld"><span class="flabel2">What worked, to keep</span><input class="inp" type="text" data-example="Two-stage trigger; mobile-money channel"></div></div>
+                <div class="frow"><div class="fld"><span class="flabel2">What failed or stalled</span><input class="inp" type="text" data-example="Targeting list assembly slowed early hours"></div></div>
+                <div class="frow"><div class="fld"><span class="flabel2">Revisions to trigger / protocol / budget</span><input class="inp" type="text" data-example="Pre-build target lists at readiness stage"></div><div class="fld"><span class="flabel2">Owner &amp; date</span><input class="inp" type="text" data-example="NDMA + NS, before next season"></div></div>
+              </div></div>
+              <div class="tool-foot"><button class="btn-wex" type="button" data-on="1">Clear form and fill your own</button></div>
+              <div class="who">// NDMA-owned; NMHS and NS contribute</div>
+            </div>
+          </div>
+
+          <div class="tool live" data-grp="NDMA NS">
+            <div class="tool-h"><span class="tool-kind k-template">Template</span><h4>Tool 17: Learning log (editable)</h4>
+              <div class="tool-acts"><button class="tbtn" data-act="copy" type="button">Copy</button><button class="tbtn" data-act="word" type="button">Word</button><button class="tbtn" data-act="pdf" type="button">PDF</button></div></div>
+            <div class="tool-b">
+              <p class="tool-lead">A running record so lessons survive staff turnover and inform the next revision, rather than being relearned each season. One row per lesson.</p>
+              <div class="tool-artifact"><div class="t-scroll"><table class="t-table">
+                <thead><tr><th style="width:120px">Date / event</th><th>Lesson</th><th style="width:24%">Change made</th><th style="width:18%">Status</th></tr></thead>
+                <tbody>
+                  <tr><td class="in"><input class="inp" placeholder="e.g. 2020 flood"></td><td class="in"><input class="inp" placeholder="what the activation revealed"></td><td class="in"><input class="inp" placeholder="protocol / trigger / budget edit"></td><td class="in"><input class="inp" placeholder="open / done"></td></tr>
+                  <tr><td class="in"><input class="inp"></td><td class="in"><input class="inp"></td><td class="in"><input class="inp"></td><td class="in"><input class="inp"></td></tr>
+                  <tr><td class="in"><input class="inp"></td><td class="in"><input class="inp"></td><td class="in"><input class="inp"></td><td class="in"><input class="inp"></td></tr>
+                </tbody>
+              </table></div></div>
+              <div class="who">// Owned by the coordination secretariat (P5)</div>
+            </div>
+          </div>
+
+          <div class="tool live" data-grp="NDMA" data-eval-note="Unchecked items are the M&E routines that make the system self-correcting rather than static." data-res-url="https://wmo.int/media/magazine-article/early-warnings-all-what-does-success-look" data-res-label="EW4All effectiveness dimensions and Maturity Index, WMO">
+            <div class="tool-h"><span class="tool-kind k-checklist">Checklist</span><h4>Tool 18: Learning &amp; re-assessment routine (editable)</h4>
+              <div class="tool-acts"><button class="tbtn" data-act="copy" type="button">Copy</button><button class="tbtn" data-act="word" type="button">Word</button><button class="tbtn" data-act="pdf" type="button">PDF</button></div></div>
+            <div class="tool-b">
+              <p class="tool-lead">The standing routines that turn one-off reviews into a system that improves on a schedule.</p>
+              <div class="tool-artifact"><ul class="t-check">
+                <li data-guide="Fix a deadline (two weeks is common) so the review happens while memory is fresh and before the next event overwrites it."><span class="cbox"></span><span class="ci">A post-activation review is mandatory within a set window after every activation</span></li>
+                <li data-guide="Give one owner the duty to turn review findings into edits to the trigger, protocol, and budget, with a date; otherwise lessons are recorded but not applied."><span class="cbox"></span><span class="ci">Findings are assigned to an owner and a revision date</span></li>
+                <li data-guide="Re-run the diagnostic on a set cadence (annually is typical) so maturity is tracked over time, in line with the EW4All Maturity Index's periodic national assessments."><span class="cbox"></span><span class="ci">Maturity is re-scored on a fixed schedule against the EW4All dimensions</span></li>
+                <li data-guide="Report cost, reach, and timeliness back to the finance ministry each cycle; the evidence base is what sustains the budget line built in P3."><span class="cbox"></span><span class="ci">Results are reported to the finance ministry to sustain funding</span></li>
+                <li data-guide="Publish or share anonymized results to the Anticipation Hub evidence base and the EW4All monitoring so national learning contributes to, and draws from, the global record."><span class="cbox"></span><span class="ci">Evidence is shared into national and global monitoring</span></li>
+              </ul></div>
+              <div class="tool-foot"><button class="btn-eval" type="button">Evaluate your entry and get next steps</button></div>
+              <div class="eval-out" hidden></div>
+              <div class="who">// Owned by NDMA / coordination secretariat</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cases">
+          <p class="cases-h">Worked cases</p>
+          <div class="case-grid">
+            <div class="case">
+              <div class="ctop"><span class="cflag">Mongolia</span><span class="chaz">Dzud · evaluation</span></div>
+              <h4>Evaluation turned action into evidence</h4>
+              <p>A commissioned FAO and IFRC evaluation of the 2020 dzud response produced the benefit-cost ratios (1.05 to 1.71) now cited across the sector, and a qualitative assessment of what worked for herder households.</p>
+              <p class="cline"><b>Mechanism</b>A structured post-event evaluation converted a single activation into transferable, fundable evidence.</p>
+              <div class="clesson">Lesson for L: review is not administrative closure; it is how a system earns its next budget.</div>
+              <a class="src" href="https://www.anticipation-hub.org/experience/evidence-database/evidence-list" target="_blank" rel="noopener">Source: Anticipation Hub &rarr;</a>
+            </div>
+            <div class="case">
+              <div class="ctop"><span class="cflag">Movement</span><span class="chaz">Method</span></div>
+              <h4>Every activation is a data point</h4>
+              <p>The Red Cross Red Crescent forecast-based financing method holds that, in these early stages, each Early Action Protocol activation should be used to collect data and adjust the system, and that a National Society re-validates its EAP after a triggered activation.</p>
+              <p class="cline"><b>Mechanism</b>Revalidation after activation makes learning a required step, not an optional one.</p>
+              <div class="clesson">Lesson for L: build revalidation into the protocol so the loop cannot be skipped.</div>
+              <a class="src" href="https://www.anticipation-hub.org/learn/methodology/red-cross-red-crescent-fbf-practitioner-manual" target="_blank" rel="noopener">Source: FbF Practitioner Manual &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pitfall"><b>Common failure ·</b> Treating the review as after-action paperwork with no owner or deadline. Without an assigned owner and a revision date, findings are filed rather than applied, and the same stall points recur at the next activation.</div>
+      </div>
+
+      <div class="toolbar" style="margin-top:40px">
+        <p class="tb-note"><b>Finished filling the tools?</b> Save the whole completed form, diagnostic profile and all six modules, as one PDF. Each tool can also be exported on its own as an editable Word file or a PDF using the buttons in its header.</p>
+        <button class="mini-btn mini-amber" id="savePdfBottom" type="button">Save form as PDF</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CONTEXTUALIZE -->
+  <section id="contextualize" class="stage">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Contextualize</p>
+        <h2>Adapt the tools to your setting</h2>
+        <p>The tools are deliberately generic so they travel; institutionalization then depends on fitting them to the capacity, legal tradition, and operating environment of a specific country. These notes flag where a straight application will not hold, and what to change.</p>
+      </div>
+      <div class="ctx-grid">
+        <div class="ctx">
+          <h4>Low-capacity or low-bandwidth met services</h4>
+          <p>Where the national service has thin observation networks or intermittent connectivity, do not make the trigger depend on infrastructure it cannot sustain.</p>
+          <ul>
+            <li>Anchor triggers on global products the service can access (for floods, GloFAS) alongside the one or two national gauges it reliably maintains, as Mozambique's EAP does.</li>
+            <li>Start with a Simplified EAP and one hazard, not a full multi-hazard system, and add complexity only as capacity grows.</li>
+            <li>Automate threshold monitoring and alerting so a single duty forecaster is not the point of failure.</li>
+            <li>Fund trigger maintenance as a recurrent (Build) cost from the first year; a trigger no one is paid to watch will lapse.</li>
+          </ul>
+        </div>
+        <div class="ctx">
+          <h4>Different legal traditions</h4>
+          <p>How anticipatory action is embedded (P1) depends on the legal system, so the drafting route differs even where the goal is the same.</p>
+          <ul>
+            <li>In civil-law systems, aim to write AA into the codified disaster law and its implementing regulations and decrees, where the standing mandate carries most weight.</li>
+            <li>In common-law systems, expect to work through statutory instruments, standard operating procedures, and delegated authority under an existing emergency act.</li>
+            <li>In federal or devolved systems, embed at both the national and subnational tiers, and be explicit about which tier declares and which tier funds.</li>
+            <li>Use the IFRC Checklist on Law and Disaster Preparedness and Response as the common diagnostic across traditions.</li>
+          </ul>
+        </div>
+        <div class="ctx">
+          <h4>Conflict &amp; displacement settings</h4>
+          <p>In fragile and conflict-affected contexts, the state may be a party to the crisis, data may be contested, and populations may be displaced, so the assumptions behind government-led AA weaken.</p>
+          <ul>
+            <li>Route financing and delivery through the National Society, Movement, and pooled funds where government channels are constrained, keeping the deliverer trusted by affected communities.</li>
+            <li>Design triggers for hazards, not conflict dynamics, and be explicit about access constraints in the protocol's feasibility check.</li>
+            <li>Plan for mobile and displaced populations in targeting; a static social registry may miss exactly those most exposed.</li>
+            <li>Draw on emerging practice from the anticipatory-action-in-conflict community rather than assuming stable-state playbooks apply.</li>
+          </ul>
+        </div>
+        <div class="ctx">
+          <h4>Slow-onset hazards</h4>
+          <p>Drought and other slow-onset hazards have long, ambiguous lead times, so the two-trigger logic stretches across months rather than days.</p>
+          <ul>
+            <li>Use phased triggers with several decision points as a season develops, not a single readiness-then-activation pair.</li>
+            <li>Match actions to each phase: early, cheap, reversible actions at low certainty; larger commitments as the outlook firms.</li>
+            <li>Lean on seasonal forecasts and agricultural calendars, and connect to social protection, which suits repeated top-ups over a season.</li>
+            <li>Set explicit stand-down and re-entry rules, since a slow-onset outlook can improve and deteriorate more than once.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap" class="stage">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Roadmap</p>
+        <h2>Sequencing the work across the pathways</h2>
+        <p>The pathways are interdependent, so the order matters. This is a typical sequence from a standing start to a system that repeats each season and improves itself. Adjust to start from your weakest pathway, as the diagnostic indicates.</p>
+      </div>
+      <div class="road">
+        <div class="rphase">
+          <div class="rp">Phase 1 · 0-6 months</div>
+          <h4>Convene &amp; diagnose</h4>
+          <ul><li>Make the political case [P1 advocacy]</li><li>Stand up the coordination group [P5]</li><li>Run the diagnostic; pick one hazard</li><li>Confirm forecasting readiness [P2]</li></ul>
+        </div>
+        <div class="rphase">
+          <div class="rp">Phase 2 · 6-18 months</div>
+          <h4>Build one full cycle</h4>
+          <ul><li>Design triggers for the hazard [P2]</li><li>Draft the protocol and actions [P4]</li><li>Secure Fuel financing, incl. DREF route [P3]</li><li>Simulate the full chain [P4]</li></ul>
+        </div>
+        <div class="rphase">
+          <div class="rp">Phase 3 · 18-36 months</div>
+          <h4>Embed &amp; fund domestically</h4>
+          <ul><li>Write AA into law and policy [P1]</li><li>Establish a domestic budget line [P3]</li><li>Link to social protection [P3]</li><li>Give the group decision rights [P5]</li></ul>
+        </div>
+        <div class="rphase">
+          <div class="rp">Phase 4 · ongoing</div>
+          <h4>Review, scale &amp; sustain</h4>
+          <ul><li>Review after every activation [L]</li><li>Re-score maturity on a schedule [L]</li><li>Add hazards and areas [P2, P4]</li><li>Report evidence to sustain funding [L, P3]</li></ul>
+        </div>
+      </div>
+      <p class="t-note" style="margin-top:16px">Sequencing note: do not wait for the law (P1) before building one working cycle. Most countries prove the model on one hazard with partner financing (often the DREF route), then use that evidence to win the legal mandate and the domestic budget line. The review loop (L) runs from the first activation, not the last phase.</p>
+    </div>
+  </section>
+
+  <!-- METHOD & DELIVERABLES -->
+  <section id="method" class="stage">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Method &amp; deliverables</p>
+        <h2>How the toolkit was built, and how it maps to the commission</h2>
+        <p>The commission specifies a defined method, a desk review to triage what already exists against what must be adapted or built new, and a defined set of deliverables. This section makes both explicit, so the toolkit can be assessed against what was commissioned.</p>
+      </div>
+
+      <h3 style="font-size:19px;font-weight:800;margin-bottom:6px">Desk-review triage: provenance of each tool</h3>
+      <p style="font-size:14px;color:var(--ink-soft);max-width:80ch;margin-bottom:6px">Every tool is classed by how it was produced: <span class="prov prov-compile">compile</span> existing material referenced and pointed to; <span class="prov prov-adapt">adapt</span> an existing instrument reshaped into a fillable tool; <span class="prov prov-new">build new</span> created for this toolkit where no fit-for-purpose instrument existed. This is the triage the commission required, shown rather than asserted.</p>
+      <table class="method-table">
+        <thead><tr><th style="width:70px">Pathway</th><th>Tool</th><th style="width:120px">Provenance</th><th>Basis / source adapted</th></tr></thead>
+        <tbody>
+          <tr><td>P1</td><td>Advocacy &amp; political-economy brief</td><td><span class="prov prov-new">build new</span></td><td>Structured on the Pillar 4 advocacy output</td></tr>
+          <tr><td>P1</td><td>Legal &amp; policy embedding checklist</td><td><span class="prov prov-adapt">adapt</span></td><td>IFRC Checklist on Law; Pillar 4 stocktake</td></tr>
+          <tr><td>P2</td><td>Trigger design worksheet</td><td><span class="prov prov-adapt">adapt</span></td><td>Two-stage trigger practice (Bangladesh, Nepal)</td></tr>
+          <tr><td>P2</td><td>Two-thresholds primer</td><td><span class="prov prov-compile">compile</span></td><td>FbF methodology; Anticipation Hub</td></tr>
+          <tr><td>P3</td><td>DREF Anticipatory Pillar primer</td><td><span class="prov prov-compile">compile</span></td><td>IFRC-DREF / FbA by the DREF</td></tr>
+          <tr><td>P3</td><td>Build vs Fuel split</td><td><span class="prov prov-new">build new</span></td><td>Created for this toolkit</td></tr>
+          <tr><td>P3</td><td>Social-protection linkage checklist</td><td><span class="prov prov-adapt">adapt</span></td><td>Shock-responsive SP practice (Pakistan BISP)</td></tr>
+          <tr><td>P4</td><td>EAP skeleton</td><td><span class="prov prov-adapt">adapt</span></td><td>IFRC-DREF EAP model</td></tr>
+          <tr><td>P4</td><td>Simulation checklist</td><td><span class="prov prov-compile">compile</span></td><td>Existing simulation guidance</td></tr>
+          <tr><td>P5</td><td>Working-group ToR / alignment</td><td><span class="prov prov-new">build new</span></td><td>Pillar 4 inter-ministerial WG output</td></tr>
+          <tr><td>L</td><td>Post-activation review / routine</td><td><span class="prov prov-new">build new</span></td><td>EW4All effectiveness dimensions; FbF revalidation</td></tr>
+          <tr><td>All</td><td>Maturity diagnostic</td><td><span class="prov prov-adapt">adapt</span></td><td>Anchored to EW4All Maturity Index</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:19px;font-weight:800;margin:34px 0 4px">Consultation &amp; validation plan</h3>
+      <p style="font-size:14px;color:var(--ink-soft);max-width:82ch">A production toolkit is validated before release. The intended path: review the draft with the Pillar 4 lead and a small reference group of NDMA, NMHS, and finance-ministry practitioners; test two or three tools in one pilot country per region; and revise against that feedback, with the consultation summary recording what changed and why. This portfolio build stops at the draft stage; the plan is stated so the gap between a draft and a validated final is explicit, not hidden.</p>
+
+      <h3 style="font-size:19px;font-weight:800;margin:34px 0 4px">The five deliverables</h3>
+      <p style="font-size:14px;color:var(--ink-soft);max-width:82ch">How each contracted deliverable is represented here.</p>
+      <div class="deliverables">
+        <div class="delv"><div class="dn">01</div><h4>Inception report</h4><p>Approach, pathways, user groups, and workplan. Represented by the scope statement and this method section.</p></div>
+        <div class="delv"><div class="dn">02</div><h4>Toolkit outline</h4><p>Pathways, user-group journeys, and the tool list per pathway. Represented in full.</p></div>
+        <div class="delv"><div class="dn">03</div><h4>Draft toolkit</h4><p>All tools, templates, worked examples, cases, and guidance. This artifact.</p></div>
+        <div class="delv"><div class="dn">04</div><h4>Consultation summary</h4><p>Record of stakeholder feedback and changes. Scoped in the validation plan above; not run for this portfolio build.</p></div>
+        <div class="delv"><div class="dn">05</div><h4>Final toolkit</h4><p>Post-consultation content. Reached after validation; the draft is one revision short of it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFERENCE -->
+  <section id="annex" class="stage">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Reference</p>
+        <h2>Alignment map &amp; glossary</h2>
+        <p>Where this toolkit sits against the frameworks a reviewing government or partner already uses, and the terms used throughout.</p>
+      </div>
+      <div class="annex-grid">
+        <div>
+          <h3 style="font-size:16px;font-weight:800;margin-bottom:4px">Alignment map</h3>
+          <dl class="align">
+            <dt>Early Warnings for All, Pillar 4</dt><dd>This toolkit operationalizes "preparedness to respond," IFRC's pillar, and its Intermediary Result 4.1 on the enabling environment.</dd>
+            <dt>EW4All Maturity Index</dt><dd>The maturity diagnostic is anchored to it; re-scoring in module L follows its periodic-assessment logic.</dd>
+            <dt>Sendai Framework</dt><dd>Supports Priority 4 (preparedness for effective response) and the Sendai target on early warning; institutionalization is tracked via the Sendai Framework Monitor.</dd>
+            <dt>IFRC-DREF Anticipatory Pillar</dt><dd>The EAP skeleton and DREF primer follow the FbA by the DREF model and validation process.</dd>
+            <dt>OCHA / FAO AA toolkits</dt><dd>Complementary; this toolkit's focus is institutionalization into national systems rather than a single agency's programming.</dd>
+          </dl>
+        </div>
+        <div>
+          <h3 style="font-size:16px;font-weight:800;margin-bottom:4px">Glossary</h3>
+          <dl class="gloss">
+            <dt>Anticipatory action (AA)</dt><dd>Acting to reduce a forecast hazard's impact before it occurs, on the basis of a forecast or risk analysis.</dd>
+            <dt>Trigger</dt><dd>A pre-agreed forecast threshold at which financing and action are committed.</dd>
+            <dt>Readiness vs activation</dt><dd>An earlier, lower-certainty trigger that starts preparation; a later, higher-certainty trigger that authorizes delivery.</dd>
+            <dt>EAP / sEAP</dt><dd>Early Action Protocol and its simplified form: pre-agreed plans that activate on a validated trigger.</dd>
+            <dt>FbA by the DREF</dt><dd>The IFRC-DREF Anticipatory Pillar; automatic funding for National Societies once a validated trigger is met.</dd>
+            <dt>Build vs Fuel</dt><dd>Recurrent cost of the standing capability versus pre-committed activation money.</dd>
+            <dt>Act-in-vain</dt><dd>Acting on a forecast that does not verify; an accepted cost of probabilistic action under the no-regret principle.</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="refs" class="stage">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Sources</p>
+        <h2>Evidence &amp; references</h2>
+        <p>Every case, figure, and mechanism cited in the tools is drawn from the sources below. Figures are as reported by these sources.</p>
+      </div>
+      <div class="refs">
+        <div class="ref"><b>IFRC (2025). Strengthening National DRM Systems through the Integration of Anticipatory Action.</b>Parent stocktake; government ownership emerging but uneven; AA first piloted Uganda &amp; Togo, 2013. <a href="https://www.ifrc.org/sites/default/files/2025-09/Strengthening_National_Disaster_Risk_Management_Systems_through_integration_of_anticipatory_action.pdf" target="_blank" rel="noopener">ifrc.org &rarr;</a></div>
+        <div class="ref"><b>IFRC. Forecast-based Action by the DREF / Anticipatory Pillar.</b>Three windows; up to CHF 500,000; Validation Committee; no-regret and stop mechanism. <a href="https://www.ifrc.org/forecast-based-action" target="_blank" rel="noopener">ifrc.org &rarr;</a></div>
+        <div class="ref"><b>Anticipation Hub. FbA by the DREF.</b>Validation by IFRC sectoral experts, Partner National Societies, and the RCRC Climate Centre. <a href="https://www.anticipation-hub.org/experience/financing/fba-by-the-dref" target="_blank" rel="noopener">anticipation-hub.org &rarr;</a></div>
+        <div class="ref"><b>OCHA. Bangladesh monsoon flooding 2020: anticipatory action pilot.</b>CERF ~$5.2m released 4 July 2020; ~220,000 people reached before peak. <a href="https://www.unocha.org/bangladesh-monsoon-flooding-2020-anticipatory-action-pilot" target="_blank" rel="noopener">unocha.org &rarr;</a></div>
+        <div class="ref"><b>Centre for Humanitarian Data. Anticipatory action in Bangladesh.</b>Two-stage trigger: GloFAS 10-day &gt;50% of 1-in-5-yr; FFWC danger level +0.85 m at Bahadurabad. <a href="https://centre.humdata.org/anticipatory-action-in-bangladesh-before-peak-monsoon-flooding/" target="_blank" rel="noopener">centre.humdata.org &rarr;</a></div>
+        <div class="ref"><b>Hydrology Research (2023). Anticipatory cash, Bangladesh.</b>BDRCS activated its EAP on 25 June 2020; ~$53 (BDT 4,500) transfers before peak. <a href="https://doi.org/10.2166/nh.2023.111" target="_blank" rel="noopener">doi.org &rarr;</a></div>
+        <div class="ref"><b>Anticipation Hub. Evidence database (Mongolia dzud).</b>FAO/IFRC 2020 evaluation; benefit-cost ratios 1.05-1.71. <a href="https://www.anticipation-hub.org/experience/evidence-database/evidence-list" target="_blank" rel="noopener">anticipation-hub.org &rarr;</a></div>
+        <div class="ref"><b>Anticipation Hub (2021). Philippines case study.</b>Typhoon EAP approved Nov 2019; among first countries to allocate domestic/local funds for AA. <a href="https://www.anticipation-hub.org/Documents/Case_Studies/Case-Study-Philippines_Nov_2021.pdf" target="_blank" rel="noopener">anticipation-hub.org &rarr;</a></div>
+        <div class="ref"><b>Anticipation Hub. Nepal AA framework pilot.</b>Two-step trigger; CERF up to $6.7m; 80,000 people across 23 palikas; NRCS + 5 UN agencies. <a href="https://www.anticipation-hub.org/resources/anticipatory-action-framework-nepal-pilot" target="_blank" rel="noopener">anticipation-hub.org &rarr;</a></div>
+        <div class="ref"><b>PreventionWeb. Zambia: Early Action Protocols in practice.</b>ZRCS EAP validated by FbA by the DREF, Dec 2020; first light activation Feb 2021. <a href="https://www.preventionweb.net/news/zambias-early-action-protocols-practice" target="_blank" rel="noopener">preventionweb.net &rarr;</a></div>
+        <div class="ref"><b>WMO. Early Warnings for All: what does success look like?</b>EW4All Maturity Index; six effectiveness dimensions. <a href="https://wmo.int/media/magazine-article/early-warnings-all-what-does-success-look" target="_blank" rel="noopener">wmo.int &rarr;</a></div>
+        <div class="ref"><b>EW4All. Pillar 4 Programmatic Framework.</b>Intermediary Result 4.1: enabling-environment stocktake, advocacy, legal integration, inter-ministerial WG. <a href="https://earlywarningsforall.org/site/early-warnings-all/early-warnings-all-programmatic-framework-country-level-implementation/programmatic-framework-pillar-4" target="_blank" rel="noopener">earlywarningsforall.org &rarr;</a></div>
+        <div class="ref"><b>Anticipation Hub. RCRC FbF Practitioner Manual.</b>Each EAP activation collects data to adjust the system; revalidation after activation. <a href="https://www.anticipation-hub.org/learn/methodology/red-cross-red-crescent-fbf-practitioner-manual" target="_blank" rel="noopener">anticipation-hub.org &rarr;</a></div>
+        <div class="ref"><b>IFRC. Checklist on Law and Disaster Preparedness and Response.</b>Legal diagnostic used in P1. <a href="https://www.ifrc.org/document/checklist-law-and-disaster-preparedness-and-response" target="_blank" rel="noopener">ifrc.org &rarr;</a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="stage" id="about">
+    <div class="wrap">
+      <h2>About this toolkit</h2>
+      <p>This is the commission-grade companion to a structural prototype, built to demonstrate the depth a full engagement would deliver: worked examples inside every template, two sourced cases per pathway, the Movement's own financing mechanics, a review-and-learning module, contextualization guidance, an anchored maturity model, and an explicit method and deliverable map. It responds to a real IFRC commission on institutionalizing anticipatory action into national disaster risk management systems under Early Warnings for All, Pillar 4.</p>
+      <p style="margin-top:10px">It is a portfolio piece prepared independently, not an official IFRC product. Figures and mechanisms are drawn from the sources listed above and are attributed inline. Every tool is fillable, and every tool and the full form can be exported as an editable Word file or a PDF; all processing runs in the browser, with nothing stored or transmitted.</p>
+      <p class="meta">Institutionalizing Anticipatory Action · Commission-grade toolkit · Aligned to EW4All Pillar 4 and the EW4All Maturity Index · Fillable, exportable, self-contained.</p>
+    </div>
+  </footer>
+
+  <button class="pg-side pg-prev" id="pgPrev" type="button" aria-label="Previous section">&larr;</button>
+  <button class="pg-side pg-next" id="pgNext" type="button" aria-label="Next section">&rarr;</button>
+  <div class="pg-bar" aria-label="Progress">
+    <div class="pg-prog" id="pgProg"></div>
+    <span class="pg-count" id="pgCount">1 / 16</span>
+    <span class="pg-title" id="pgTitle">Overview</span>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var esc=function(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");};
+  var fn=function(t){return (t||"tool").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,50);};
+  var flash=function(b,t){if(!b)return;var o=b.textContent;b.textContent=t;setTimeout(function(){b.textContent=o;},1200);};
+
+  /* ---------- interactive cells: checkboxes, RACI, tool buttons ---------- */
+  document.addEventListener("click",function(e){
+    var cb=e.target.closest(".cbox");
+    if(cb){cb.classList.toggle("on");var li=cb.closest(".t-check li");if(li)li.classList.toggle("on");return;}
+    var rc=e.target.closest(".raci-cell");
+    if(rc){var order=["","R","A","C","I"];var cur=rc.getAttribute("data-val")||"";rc.setAttribute("data-val",order[(order.indexOf(cur)+1)%order.length]);return;}
+    var tb=e.target.closest(".tbtn");
+    if(tb){var tool=tb.closest(".tool");var act=tb.getAttribute("data-act");
+      if(act==="copy")copyTool(tool,tb);
+      else if(act==="word"){toolToWord(tool);flash(tb,"saved");}
+      else if(act==="pdf")printTool(tool);
+      return;}
+  });
+
+  /* ---------- build an export-ready clone (controls -> static) ---------- */
+  function buildExport(tool){
+    var title=(tool.querySelector(".tool-h h4")||{}).textContent||"Tool";
+    var wrap=document.createElement("div");
+    var h=document.createElement("h4");h.textContent=title;wrap.appendChild(h);
+    var src=tool.querySelector(".tool-artifact")||tool.querySelector(".tool-b");
+    if(src){
+      var c=src.cloneNode(true);
+      c.querySelectorAll(".tool-acts,.tool-eval,.wex-bar,.who,.raci-legend").forEach(function(x){x.remove();});
+      c.querySelectorAll("input.inp").forEach(function(i){var s=document.createElement("span");s.textContent=i.value?i.value:"__________";i.replaceWith(s);});
+      c.querySelectorAll("select.sel").forEach(function(sl){var s=document.createElement("span");s.textContent=sl.value||"____";sl.replaceWith(s);});
+      c.querySelectorAll(".cbox").forEach(function(b){var s=document.createElement("span");s.textContent=b.classList.contains("on")?"\u2611 ":"\u2610 ";b.replaceWith(s);});
+      c.querySelectorAll(".raci-cell").forEach(function(r){var s=document.createElement("span");var v=r.getAttribute("data-val");s.textContent=v?v:"\u00b7";r.replaceWith(s);});
+      wrap.appendChild(c);
+    }
+    return {title:title.trim(),node:wrap};
+  }
+  function toolToText(tool){var ex=buildExport(tool);document.body.appendChild(ex.node);var t=(ex.node.innerText||ex.node.textContent||"").replace(/\n{3,}/g,"\n\n").trim();ex.node.remove();return ex.title.toUpperCase()+"\n\n"+t.replace(ex.title,"").trim();}
+  function copyTool(tool,btn){
+    var txt=toolToText(tool);
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){flash(btn,"copied");},function(){legacyCopy(txt,btn);});}
+    else legacyCopy(txt,btn);
+  }
+  function legacyCopy(txt,btn){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");flash(btn,"copied");}catch(e){}ta.remove();}
+  function download(content,type,name){var blob=new Blob(["\ufeff"+content],{type:type});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1500);}
+  function toolToWord(tool){
+    var ex=buildExport(tool);
+    var css="body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111}h4{font-family:Arial,sans-serif;font-size:14pt;margin:0 0 10pt}table{border-collapse:collapse;width:100%;margin:8pt 0}td,th{border:1px solid #999;padding:4px 7px;font-size:10pt;text-align:left;vertical-align:top}.fsection{font-weight:bold;background:#eee;padding:3pt 6pt;margin:6pt 0 2pt}p{margin:4pt 0}";
+    var html="<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>"+esc(ex.title)+"</title><style>"+css+"</style></head><body>"+ex.node.innerHTML+"<p style='color:#888;font-size:8pt;margin-top:14pt'>Institutionalizing Anticipatory Action \u2014 editable tool export. Aligned to EW4All Pillar 4.</p></body></html>";
+    download(html,"application/msword",fn(ex.title)+".doc");
+  }
+
+  /* ---------- scoped print (single tool / whole form) ---------- */
+  function printTool(tool){
+    var st=tool.closest(".stage");
+    document.body.classList.add("print-one");
+    if(st)st.classList.add("print-stage");
+    tool.classList.add("print-target");
+    window.print();
+  }
+  window.addEventListener("afterprint",function(){
+    document.body.classList.remove("print-one");
+    document.querySelectorAll(".print-stage").forEach(function(m){m.classList.remove("print-stage");});
+    document.querySelectorAll(".print-target").forEach(function(t){t.classList.remove("print-target");});
+  });
+
+  /* ---------- worked example: filled by default, clearable ---------- */
+  function applyExample(tool,fill){
+    tool.querySelectorAll("[data-example]").forEach(function(el){
+      if(el.tagName==="INPUT"){if(fill){el.value=el.getAttribute("data-example");el.classList.add("ex");}else{el.value="";el.classList.remove("ex");}}
+      else if(el.tagName==="SELECT"){el.value=fill?el.getAttribute("data-example"):"";}
+      else if(el.classList.contains("cbox")){var li=el.closest(".t-check li");if(fill){el.classList.add("on");if(li)li.classList.add("on");}else{el.classList.remove("on");if(li)li.classList.remove("on");}}
+    });
+  }
+  document.querySelectorAll(".btn-wex").forEach(function(btn){
+    var tool=btn.closest(".tool");
+    applyExample(tool,true);                 // filled by default
+    btn.setAttribute("data-on","1");
+    btn.textContent="Clear form and fill your own";
+    btn.addEventListener("click",function(){
+      var on=btn.getAttribute("data-on")==="1";
+      applyExample(tool,!on);
+      if(on){btn.textContent="Restore worked example";btn.removeAttribute("data-on");}
+      else{btn.textContent="Clear form and fill your own";btn.setAttribute("data-on","1");}
+    });
+  });
+
+  /* ---------- checklist evaluation (list + table checklists) ---------- */
+  function rowLabel(r){var ci=r.querySelector(".ci");if(ci)return ci.textContent.trim();var tds=[].slice.call(r.querySelectorAll("td"));for(var i=0;i<tds.length;i++){if(!tds[i].classList.contains("c")&&!tds[i].classList.contains("in"))return tds[i].textContent.trim();}return "next item";}
+  function evaluateTool(tool){
+    var rows=[].slice.call(tool.querySelectorAll(".t-check li, table tbody tr")).filter(function(r){return r.querySelector(".cbox");});
+    if(!rows.length)return;
+    var total=rows.length,done=rows.filter(function(r){return r.querySelector(".cbox").classList.contains("on");}).length;
+    var pct=total?Math.round(done/total*100):0;
+    var out=tool.querySelector(".eval-out");if(!out)return;out.hidden=false;
+    var note=tool.getAttribute("data-eval-note");
+    var rurl=tool.getAttribute("data-res-url"),rlab=tool.getAttribute("data-res-label");
+    var html='<div class="eb"><i style="width:'+pct+'%"></i></div>';
+    if(done===total){
+      html+='<p class="done">All '+total+' items in place \u00b7 100%.</p>';
+      if(note)html+='<p class="enote">'+esc(note)+'</p>';
+      html+='<p class="est">This tool is ready. Carry it into the roadmap and revisit it in the review loop (L).</p>';
+    }else{
+      var status=done===0?"Not started":"In progress";
+      html+='<p class="est"><b>'+done+' of '+total+'</b> in place \u00b7 '+pct+'% \u00b7 '+status+'</p>';
+      if(note)html+='<p class="enote">'+esc(note)+'</p>';
+      var first=rows.filter(function(r){return !r.querySelector(".cbox").classList.contains("on");})[0];
+      if(first){
+        html+='<p class="eguide"><b>Do next:</b> '+esc(rowLabel(first));
+        var g=first.getAttribute("data-guide");if(g)html+=". "+esc(g);
+        html+='</p>';
+        var c=first.getAttribute("data-case");if(c)html+='<p class="eval-case">'+esc(c)+'</p>';
+      }
+      if(rurl)html+='<p class="eres">Resource: <a href="'+esc(rurl)+'" target="_blank" rel="noopener">'+esc(rlab||rurl)+'</a></p>';
+    }
+    out.innerHTML=html;
+  }
+  document.querySelectorAll(".btn-eval").forEach(function(b){b.addEventListener("click",function(){evaluateTool(b.closest(".tool"));});});
+
+  /* ---------- filter chips ---------- */
+  var chips=[].slice.call(document.querySelectorAll(".chip"));
+  function applyFilter(grp){
+    document.querySelectorAll(".tool").forEach(function(t){
+      var g=(t.getAttribute("data-grp")||"").split(" ");
+      if(grp==="ALL"||g.indexOf(grp)>-1)t.classList.remove("dim");else t.classList.add("dim");
+    });
+  }
+  chips.forEach(function(chip){chip.addEventListener("click",function(){
+    var grp=chip.getAttribute("data-grp");
+    chips.forEach(function(c){c.setAttribute("aria-pressed",c===chip?"true":"false");});
+    applyFilter(grp);
+  });});
+
+  /* ---------- diagnostic ---------- */
+  var meta={P1:{name:"Laws & mandates",id:"p1"},P2:{name:"Risk & triggers",id:"p2"},P3:{name:"Financing",id:"p3"},P4:{name:"Operations",id:"p4"},P5:{name:"Coordination",id:"p5"}};
+  var levels=["Nascent","Emerging","Established","Advanced"];
+  var order=["P1","P2","P3","P4","P5"];
+  function readScores(){var s={},all=true;order.forEach(function(k){var el=document.querySelector('input[name="'+k+'"]:checked');if(el)s[k]=parseInt(el.value,10);else all=false;});return {s:s,all:all};}
+  function scoreAssessment(){
+    var r=readScores();
+    var bars=document.getElementById("bars"),reco=document.getElementById("reco"),hint=document.getElementById("resultHint");
+    if(!r.all){hint.textContent="Answer all five statements to see the full profile.";return;}
+    hint.style.display="none";
+    var html="";
+    order.forEach(function(k){var v=r.s[k],p=Math.round(v/3*100);
+      html+='<div class="rbar"><div class="rbar-top"><b>'+meta[k].name+'</b><span class="lvl">'+levels[v]+'</span></div><div class="track"><i style="width:'+p+'%"></i></div></div>';
+    });
+    bars.innerHTML=html;
+    var min=Math.min.apply(null,order.map(function(k){return r.s[k];}));
+    var weak=order.filter(function(k){return r.s[k]===min;});
+    var rtxt;
+    if(min>=3)rtxt="Every pathway scores at the top of the scale. The priority now is the review loop (L): re-score on a schedule and keep the evidence flowing to the finance ministry so the capability is sustained.";
+    else{
+      var links=weak.map(function(k){return '<a href="#'+meta[k].id+'">'+k+" \u00b7 "+meta[k].name+"</a>";}).join(", ");
+      rtxt="Institutionalization is most likely to break first at your weakest pathway"+(weak.length>1?"s":"")+": "+links+". Start there, then work along the roadmap. Whatever the profile, run the review loop (L) from the first activation, not the last phase.";
+    }
+    reco.hidden=false;reco.innerHTML=rtxt;
+  }
+  var sb=document.getElementById("scoreBtn");if(sb)sb.addEventListener("click",scoreAssessment);
+  var rb=document.getElementById("resetBtn");if(rb)rb.addEventListener("click",function(){
+    document.getElementById("assessForm").reset();
+    document.getElementById("bars").innerHTML="";
+    var reco=document.getElementById("reco");reco.hidden=true;reco.innerHTML="";
+    var hint=document.getElementById("resultHint");hint.style.display="";hint.textContent='Answer the five statements, then select "See my profile."';
+  });
+
+  /* ---------- save whole form as PDF ---------- */
+  function savePDF(){
+    document.querySelectorAll(".tool").forEach(function(t){if(t.querySelector(".btn-eval"))evaluateTool(t);});
+    if(readScores().all)scoreAssessment();
+    setTimeout(function(){window.print();},60);
+  }
+  ["savePdfTop","savePdfBottom"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("click",savePDF);});
+
+  /* ---------- stepped deck / pager ---------- */
+  var stages=[].slice.call(document.querySelectorAll(".stage"));
+  var navLinks=[].slice.call(document.querySelectorAll(".sn-link, .sn-sub a"));
+  var modIds=["p1","p2","p3","p4","p5","pL"];
+  var prevBtn=document.getElementById("pgPrev"),nextBtn=document.getElementById("pgNext"),
+      pgCount=document.getElementById("pgCount"),pgTitle=document.getElementById("pgTitle"),pgProg=document.getElementById("pgProg");
+  function stageTitle(st){var h=st.querySelector("h1,.module-head h3,h2");return h?h.textContent.trim():(st.id||"");}
+  var cur=0;
+  function showStage(i,skipScroll){
+    if(i<0)i=0;if(i>stages.length-1)i=stages.length-1;cur=i;
+    stages.forEach(function(s,idx){s.classList.toggle("active",idx===i);});
+    var id=stages[i].id;
+    navLinks.forEach(function(a){var h=a.getAttribute("href")||"";a.classList.toggle("active",h==="#"+id||(h==="#pathways"&&modIds.indexOf(id)>-1));});
+    pgCount.textContent=(i+1)+" / "+stages.length;
+    pgTitle.textContent=stageTitle(stages[i]);
+    pgProg.style.width=((i+1)/stages.length*100)+"%";
+    prevBtn.disabled=(i===0);nextBtn.disabled=(i===stages.length-1);
+    if(!skipScroll)window.scrollTo(0,0);
+  }
+  prevBtn.addEventListener("click",function(){showStage(cur-1);});
+  nextBtn.addEventListener("click",function(){showStage(cur+1);});
+  document.addEventListener("keydown",function(e){
+    var tag=(e.target.tagName||"").toLowerCase();
+    if(tag==="input"||tag==="select"||tag==="textarea"||e.target.isContentEditable||e.metaKey||e.ctrlKey)return;
+    if(e.key==="ArrowRight"){showStage(cur+1);}else if(e.key==="ArrowLeft"){showStage(cur-1);}
+  });
+  function stageIndexOfEl(el){var st=el.closest(".stage");return stages.indexOf(st);}
+  document.addEventListener("click",function(e){
+    var a=e.target.closest('a[href^="#"]');if(!a)return;
+    var id=a.getAttribute("href").slice(1);if(!id)return;
+    var target=document.getElementById(id);if(!target)return;
+    e.preventDefault();
+    var idx=stageIndexOfEl(target);if(idx<0)return;
+    showStage(idx,true);window.scrollTo(0,0);
+    if(target!==stages[idx]){setTimeout(function(){target.scrollIntoView({behavior:"smooth",block:"start"});},70);}
+  });
+  (function(){
+    var h=(location.hash||"").slice(1);
+    if(h){var el=document.getElementById(h);if(el){var idx=stageIndexOfEl(el);if(idx>=0){showStage(idx,true);return;}}}
+    showStage(0,true);
+  })();
+})();
+</script>
+</body>
+</html>
